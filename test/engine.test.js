@@ -302,10 +302,11 @@ test.describe("五種結局", () => {
     ["m2", "burnout", "A,A,A,A,A,A,A,A,B"],
     ["m2", "captured", "A,A,A,A,A,A,A,D,D"],
     ["m2", "fail", "A,A,A,A,A,A,A,A,E"],
-    ["m3", "just", "A,A,A,A,A,A,A,A,A"],
-    ["m3", "surface", "A,A,A,A,A,A,C,B,A"],
-    ["m3", "burnout", "A,A,A,A,E,C,A,B,A"],
-    ["m3", "fail", "A,A,A,A,A,A,A,A,E"],
+    ["m3", "just", "A,A,A,A,B,A,A,A,A,A,A,A"],
+    ["m3", "surface", "A,A,A,A,A,A,A,A,A,A,A,A"],
+    ["m3", "burnout", "A,A,A,A,A,A,A,A,A,B,A,B"],
+    ["m3", "captured", "A,A,A,B,A,C,A,A,A,E,D,C"],
+    ["m3", "fail", "A,A,A,A,A,A,A,A,A,A,A,E"],
   ];
   for (const [missionId, ending, path] of cases) {
     test(`${missionId}：${path} → ${ending}`, () => {
@@ -334,13 +335,26 @@ test.describe("五種結局", () => {
     assert.ok(-burden(state, "distributor") >= 15);
   });
 
-  test("m3 路線上沒有通路：被收編只會來自序章讓通路主導定價", () => {
+  test("m3：讓公部門掛名成果、砍農友預算討好審查 → 公部門收編", () => {
+    const { state } = play(data, "A,A,A,B,A,C,A,A,A,E,D,C".split(","), { missionId: "m3" });
+    assert.deepEqual(state.ending.captured, ["government"]);
+    assert.ok(state.levelResults.every((r) => r.passed), "審查通過了，但主導權被拿走");
+  });
+
+  test("序章讓通路主導定價，就算路線上沒遇到通路也會被收編", () => {
     let state = Engine.createGame(data, null, fixedRng);
     for (const id of ["C", "C", "A", "A", "F", "D", "B", "F"]) state = Engine.choose(data, state, id, fixedRng).state;
     assert.ok(-burden(state, "distributor") >= 15);
-    state = Engine.startRoute(data, state, "m3", fixedRng);
-    for (const id of "A,A,A,A,A,A,A,A,A".split(",")) state = Engine.choose(data, state, id, fixedRng).state;
+    state = Engine.startRoute(data, state, "m1", fixedRng);
+    for (const id of "A,A,B,A,A,A,A,A,A".split(",")) state = Engine.choose(data, state, id, fixedRng).state;
     assert.equal(state.ending.id, "captured");
+    assert.ok(state.ending.captured.includes("distributor"));
+  });
+
+  test("m3 是四方平台：地方社群 → 農友 → 據點 → 公部門，每關都有專屬經驗談", () => {
+    const m3 = data.missionsById.m3;
+    assert.deepEqual(m3.levels.map((l) => l.npc), ["community", "farmer", "venue", "government"]);
+    for (const l of m3.levels) assert.ok(l.hook, `${l.id} 沒有經驗談`);
   });
 
   test("每種結局在 endings.json 都有對應文案", () => {

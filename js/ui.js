@@ -225,7 +225,7 @@
           <div class="npc-meta">${where}</div>
         </div>
       </div>
-      <p class="hook">💭 經驗談：「${escapeHtml(npc.hook)}」</p>`;
+      <p class="hook">💭 經驗談：「${escapeHtml(level.hook || npc.hook)}」</p>`;
   }
 
   function dialogueHTML(data, state) {

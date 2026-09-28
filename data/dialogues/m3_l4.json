@@ -1,0 +1,312 @@
+{
+  "levelId": "m3_l4",
+  "nodes": [
+    {
+      "id": "m3_l4_n1",
+      "speaker": "government",
+      "line": [
+        "計畫書我看了。四方合作是很好的概念，但你們的夥伴真的都到位了嗎？",
+        "審查委員第一個會問：這些合作單位是真的，還是掛名？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "endorse",
+          "text": "協會、農友、據點都簽了合作意向書，也附上三次會議紀錄。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有意向書和會議紀錄，這很加分。",
+          "next": "m3_l4_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "每個夥伴的分工、經費和產出都列在這張表上，可以互相對照。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "分工表很清楚，委員會喜歡。",
+          "next": "m3_l4_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "common_value",
+          "text": "這個計畫讓社區、農友和店家第一次坐在同一張桌子上。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "理念很好，但我需要看到具體的東西。",
+          "next": "m3_l4_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "政府本來就該支持這種由下而上的計畫吧。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "支持是要有依據的。",
+          "next": "m3_l4_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "所有成果都掛市府的名字，議員也會出席成果發表。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 10
+            }
+          ],
+          "reaction": "長官應該會喜歡……但這不是審查重點。",
+          "next": "m3_l4_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l4_n2",
+      "speaker": "government",
+      "line": [
+        "預算裡，農友講師費和志工費用佔了三成，合理嗎？",
+        "經費要花在刀口上，委員很在意錢是不是都發給自己人。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "每一筆都有市價比較，講師費和食材費都低於市府的參考標準。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有比價，核銷時也好說明。",
+          "next": "m3_l4_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "經費核銷由協會的會計和我們一起做，每季公開。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "兩個單位一起核銷，比較不會出問題。",
+          "next": "m3_l4_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "endorse",
+          "text": "農業局的友善農業計畫也用過相同的編列方式。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有前例可循，比較好說服委員。",
+          "next": "m3_l4_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "calc",
+          "text": "如果太高，農友的部分可以砍一半，讓預算好看一點。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "這樣是好審一點……",
+          "next": "m3_l4_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "錢是給社區的，委員不用管那麼細吧。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "委員就是要管這麼細。",
+          "next": "m3_l4_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l4_n3",
+      "speaker": "government",
+      "line": [
+        "最後一個問題：補助結束以後，這個平台還能自己走下去嗎？",
+        "我們最怕的是，補助一停，平台就停了。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "第一年補助八成、第二年五成、第三年兩成，其他由活動收入和社員會費支應。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有逐年退場的機制，這很少見。",
+          "next": "m3_l4_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "平台由四方輪流主辦，不是只靠光農，任何一方退出都還能運作。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "不是只靠一個單位，這樣比較穩。",
+          "next": "m3_l4_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "endorse",
+          "text": "國小已經答應把這個平台寫進校本課程，每年固定合作。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有學校長期合作，永續性就有了。",
+          "next": "m3_l4_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "補助結束後，平台就交給市府接手經營。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "交給我們接手？這樣不行吧。",
+          "next": "m3_l4_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "只要大家有心，一定走得下去。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "有心不等於有錢。",
+          "next": "m3_l4_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l4_end",
+      "end": true
+    }
+  ]
+}

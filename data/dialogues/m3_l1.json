@@ -5,14 +5,147 @@
       "id": "m3_l1_n1",
       "speaker": "community",
       "line": [
-        "每個月都要辦活動？社區的志工大多六七十歲了，體力有限。",
-        "你們上次辦的活動不錯，但每個月……我們協會撐不住。"
+        "你想用社區的名義一起申請計畫？",
+        "申請計畫可以，但這個計畫到底是誰的？"
       ],
       "options": [
         {
           "id": "A",
           "strategy": "share_risk",
-          "text": "協會負責報名和場地聯絡，現場的體力活由我們的社員來。",
+          "text": "計畫由協會和光農共同提案，經費用途大家一起開會決定。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "共同提案，那我們就不是掛名而已。",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "里長和國小都願意寫支持函，這個計畫是整個社區的。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "連里長都支持？那我們協會當然要參一腳。",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "計畫裡編一筆志工誤餐費和社區活動經費。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有經費的話，志工比較好找。",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "社區營造本來就是大家的責任，協會應該帶頭。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "帶頭可以，不要只叫我們出人。",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "calc",
+          "text": "我整理了去年六場活動的參與人數，放進計畫可以加分。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有數字是不錯，審查委員應該看得到。",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "benefit",
+          "text": "計畫成果全部算協會的，我們幫忙寫就好。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "全部算我們的？那你們圖什麼？",
+          "next": "m3_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l1_n2",
+      "speaker": "community",
+      "line": [
+        "協會的志工大多六七十歲了，計畫要辦那麼多場，誰來做？",
+        "我們最怕的是：計畫寫得很漂亮，最後都是志工在扛。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "每場由光農社員負責體力活，協會負責聯絡居民，分工寫進計畫書。",
           "base": 5,
           "ledger": [
             {
@@ -26,8 +159,8 @@
               "delta": 5
             }
           ],
-          "reaction": "這樣分工，阿姨們做得來。",
-          "next": "m3_l1_n2",
+          "reaction": "分工寫清楚，阿姨們就不會累垮。",
+          "next": "m3_l1_n3",
           "source": {
             "from": "小光劇本初稿",
             "realism": "想像"
@@ -35,12 +168,23 @@
         },
         {
           "id": "B",
-          "strategy": "endorse",
-          "text": "里長和國小校長都說願意一起掛名。",
+          "strategy": "calc",
+          "text": "一年八場，每場兩位志工兩小時，全年不到 35 小時，志工費用由計畫支出。",
           "base": 5,
-          "ledger": [],
-          "reaction": "大家都掛名，那這就是社區的事了。",
-          "next": "m3_l1_n2",
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "這樣算起來，志工撐得住。",
+          "next": "m3_l1_n3",
           "source": {
             "from": "小光劇本初稿",
             "realism": "想像"
@@ -58,146 +202,7 @@
               "delta": 5
             }
           ],
-          "reaction": "長輩教小孩種菜，這個大家會喜歡。",
-          "next": "m3_l1_n2",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        },
-        {
-          "id": "D",
-          "strategy": "benefit",
-          "text": "每場活動我們付協會一筆場地清潔費。",
-          "base": 5,
-          "ledger": [
-            {
-              "role": "community",
-              "field": "benefit",
-              "delta": 10
-            },
-            {
-              "role": "organizer",
-              "field": "cost",
-              "delta": 10
-            }
-          ],
-          "reaction": "有經費的話，比較好請志工。",
-          "next": "m3_l1_n2",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        },
-        {
-          "id": "E",
-          "strategy": "moralize",
-          "text": "社區營造本來就需要大家投入啊。",
-          "base": -5,
-          "ledger": [
-            {
-              "role": "community",
-              "field": "cost",
-              "delta": 5
-            }
-          ],
-          "reaction": "我們已經投入很多年了。",
-          "next": "m3_l1_n2",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        },
-        {
-          "id": "F",
-          "strategy": "calc",
-          "text": "一年十二場，每場兩個志工兩小時，全年加起來不到 50 小時。",
-          "base": 5,
-          "ledger": [
-            {
-              "role": "community",
-              "field": "cost",
-              "delta": 5
-            }
-          ],
-          "reaction": "這樣算起來……好像還行。",
-          "next": "m3_l1_n2",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        }
-      ]
-    },
-    {
-      "id": "m3_l1_n2",
-      "speaker": "community",
-      "line": [
-        "活動有收費嗎？收的錢到哪裡去了？",
-        "社區裡有人問：你們是不是用社區的名義在賺錢？"
-      ],
-      "options": [
-        {
-          "id": "A",
-          "strategy": "calc",
-          "text": "每場收 150 元，收支每個月公告，包括我自己拿多少營運費。",
-          "base": 5,
-          "ledger": [
-            {
-              "role": "organizer",
-              "field": "benefit",
-              "delta": 5
-            },
-            {
-              "role": "organizer",
-              "field": "cost",
-              "delta": 5
-            }
-          ],
-          "reaction": "連你拿多少都公告？那大家就沒話說了。",
-          "next": "m3_l1_n3",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        },
-        {
-          "id": "B",
-          "strategy": "share_risk",
-          "text": "盈餘的三成進社區基金，由協會決定怎麼用。",
-          "base": 5,
-          "ledger": [
-            {
-              "role": "community",
-              "field": "benefit",
-              "delta": 10
-            },
-            {
-              "role": "organizer",
-              "field": "cost",
-              "delta": 5
-            }
-          ],
-          "reaction": "有回饋社區，大家比較放心。",
-          "next": "m3_l1_n3",
-          "source": {
-            "from": "小光劇本初稿",
-            "realism": "想像"
-          }
-        },
-        {
-          "id": "C",
-          "strategy": "moralize",
-          "text": "我們是公益性質，不是為了賺錢。",
-          "base": -5,
-          "ledger": [
-            {
-              "role": "organizer",
-              "field": "cost",
-              "delta": 10
-            }
-          ],
-          "reaction": "不賺錢？那你們怎麼活下去？",
+          "reaction": "長輩教小孩種菜，大家一定會來。",
           "next": "m3_l1_n3",
           "source": {
             "from": "小光劇本初稿",
@@ -206,22 +211,17 @@
         },
         {
           "id": "D",
-          "strategy": "endorse",
-          "text": "我們的帳本是公開的，請協會的會計一起來看。",
-          "base": 5,
+          "strategy": "moralize",
+          "text": "志工精神就是不計較嘛。",
+          "base": -5,
           "ledger": [
             {
               "role": "community",
               "field": "cost",
-              "delta": 5
-            },
-            {
-              "role": "organizer",
-              "field": "benefit",
-              "delta": 5
+              "delta": 10
             }
           ],
-          "reaction": "讓我們的會計看？好，這樣透明。",
+          "reaction": "不計較，不代表可以一直要。",
           "next": "m3_l1_n3",
           "source": {
             "from": "小光劇本初稿",
@@ -231,7 +231,7 @@
         {
           "id": "E",
           "strategy": "benefit",
-          "text": "協會會員參加活動半價。",
+          "text": "場地清潔和器材都外包，志工只要到場就好。",
           "base": 5,
           "ledger": [
             {
@@ -240,12 +240,12 @@
               "delta": 5
             },
             {
-              "role": "consumer",
+              "role": "organizer",
               "field": "cost",
-              "delta": 5
+              "delta": 10
             }
           ],
-          "reaction": "會員半價，大家會很願意來。",
+          "reaction": "外包喔？那經費夠嗎？",
           "next": "m3_l1_n3",
           "source": {
             "from": "小光劇本初稿",
@@ -258,14 +258,14 @@
       "id": "m3_l1_n3",
       "speaker": "community",
       "line": [
-        "如果哪一天你不做了，這些活動怎麼辦？",
-        "我們最怕的，就是你走了以後，大家又散了。"
+        "計畫結案之後呢？你們會不會拿了錢就走？",
+        "我們看過太多計畫，補助一停，人也不見了。"
       ],
       "options": [
         {
           "id": "A",
           "strategy": "share_risk",
-          "text": "我們一起培養三位社區講師，一年後由協會輪流主辦。",
+          "text": "我們一起培養社區講師，計畫第二年起由協會輪流主辦。",
           "base": 5,
           "ledger": [
             {
@@ -279,7 +279,7 @@
               "delta": 5
             }
           ],
-          "reaction": "培養自己的人，這才是長久之計。",
+          "reaction": "培養自己的人，這才走得久。",
           "next": "m3_l1_end",
           "source": {
             "from": "小光劇本初稿",
@@ -288,17 +288,11 @@
         },
         {
           "id": "B",
-          "strategy": "calc",
-          "text": "所有流程、名單和帳本都寫成手冊，放在協會一份。",
+          "strategy": "endorse",
+          "text": "光農有三十多位社員，都住在這附近，不是外地來的團隊。",
           "base": 5,
-          "ledger": [
-            {
-              "role": "organizer",
-              "field": "cost",
-              "delta": 5
-            }
-          ],
-          "reaction": "有手冊，就不怕人走了。",
+          "ledger": [],
+          "reaction": "都住附近？那確實跑不掉。",
           "next": "m3_l1_end",
           "source": {
             "from": "小光劇本初稿",
@@ -307,11 +301,17 @@
         },
         {
           "id": "C",
-          "strategy": "common_value",
-          "text": "這是我們住的地方，我不會走。",
+          "strategy": "calc",
+          "text": "計畫裡編了自籌款比例，第三年起不靠補助也能辦。",
           "base": 5,
-          "ledger": [],
-          "reaction": "……你這句話，我記住了。",
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有自籌規劃，這比較像樣。",
           "next": "m3_l1_end",
           "source": {
             "from": "小光劇本初稿",
@@ -321,10 +321,10 @@
         {
           "id": "D",
           "strategy": "moralize",
-          "text": "大家要有信心，不要老是想最壞的情況。",
+          "text": "大家要有信心，不要老是往壞處想。",
           "base": -5,
           "ledger": [],
-          "reaction": "我們就是看過太多最壞的情況。",
+          "reaction": "我們就是被壞處教會的。",
           "next": "m3_l1_end",
           "source": {
             "from": "小光劇本初稿",
@@ -333,17 +333,22 @@
         },
         {
           "id": "E",
-          "strategy": "endorse",
-          "text": "光農有三十多位社員，不是只有我一個人。",
+          "strategy": "benefit",
+          "text": "結案後，計畫買的器材全部留給協會。",
           "base": 5,
           "ledger": [
             {
-              "role": "consumer",
+              "role": "community",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "government",
               "field": "cost",
               "delta": 5
             }
           ],
-          "reaction": "三十多位？那確實不是一個人的事。",
+          "reaction": "器材留下來，以後我們自己也能辦。",
           "next": "m3_l1_end",
           "source": {
             "from": "小光劇本初稿",
