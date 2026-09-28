@@ -1,0 +1,338 @@
+{
+  "levelId": "m2_l1",
+  "nodes": [
+    {
+      "id": "m2_l1_n1",
+      "speaker": "school",
+      "line": [
+        "學校午餐要用在地的菜？這不是我們能決定的，是團膳公司在處理。",
+        "主任推了推眼鏡：食農教育很好，但你知道我們老師一學期要交多少份計畫嗎？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "common_value",
+          "text": "孩子一週吃五天午餐，如果能知道菜是誰種的，這就是最好的食農教育。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "這樣講……確實是教育的一部分。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "隔壁區的國小已經試辦一學期，他們的主任願意跟您分享。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有學校做過了？那我想聽聽看。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "教案和活動我們準備好，老師只要帶學生來菜園一次。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "老師不用額外準備的話，可以談。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "參與的班級可以認養一塊學校菜園。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "學校菜園，孩子應該會很喜歡。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "學校本來就有責任教孩子認識食物。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "責任我們知道，但人力就是這麼多。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "calc",
+          "text": "我算過，每餐多一道在地蔬菜，一學期只多 3 元。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "3 元……可是錢不是我說了算。",
+          "next": "m2_l1_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l1_n2",
+      "speaker": "school",
+      "line": [
+        "就算我們願意，家長會不會有意見？萬一食物出了問題誰負責？",
+        "我們最怕的就是食安問題，一出事就上新聞。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "endorse",
+          "text": "所有菜都有產銷履歷或檢驗報告，衛生局也可以來抽驗。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有檢驗報告，家長比較不會有意見。",
+          "next": "m2_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "common_value",
+          "text": "我們辦一場家長說明會，請農友親自來講怎麼種。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "讓家長看到農友本人，應該會安心很多。",
+          "next": "m2_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "先從一個年級、一週一次開始，出問題就停。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "小規模試辦，這樣我比較好跟校長報告。",
+          "next": "m2_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "在地的菜一定比較安全，不用擔心啦。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "一定？這種話我不敢跟家長說。",
+          "next": "m2_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "家長也可以加入共購，買到孩子午餐吃的同一批菜。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "家長也能買？那他們應該會支持。",
+          "next": "m2_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l1_n3",
+      "speaker": "school",
+      "line": [
+        "那老師的部分呢？我們不能再多加工作了。",
+        "如果要老師多寫一份成果報告，我保證沒有人要做。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "成果紀錄由我們負責整理，老師只要簽名確認。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "這樣老師應該願意。",
+          "next": "m2_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "教育局有食農教育的推動計畫，這可以算進學校的評鑑。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "可以算評鑑的話，校長會有興趣。",
+          "next": "m2_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "我們提供一學期的食農課程當彈性課程，學校用講師鐘點費支付。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "school",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有現成課程可以用，老師會輕鬆很多。",
+          "next": "m2_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "common_value",
+          "text": "讓孩子自己種、自己吃，老師會看到他們不一樣的樣子。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "……這倒是我當老師的初衷。",
+          "next": "m2_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "老師多做一點，孩子就能吃得更好，這很值得。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "值得，但老師也是人。",
+          "next": "m2_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l1_end",
+      "end": true
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 //   npm run import-dialogues -- --dry-run      只檢查、不寫檔
 //
 // CSV 中出現的節點會整個取代 JSON 裡同 id 的節點（包含「待補」節點），其他節點保持不變。
+// line 與 reaction 欄位可以用「||」分隔多個版本，遊戲會隨機挑一個出現。
 // 有任何錯誤時不會寫入任何檔案。
 const fs = require("fs");
 const path = require("path");
@@ -28,6 +29,16 @@ const COLUMNS = [
 ];
 const REQUIRED = ["level_id", "node_id", "speaker", "line", "option_id", "strategy", "option_text", "base", "next"];
 const LEDGER_FIELDS = ["cost", "benefit"];
+const VARIANT_SEP = "||";
+
+// 「版本一||版本二」→ ["版本一", "版本二"]；只有一個版本時維持字串
+function parseVariants(text) {
+  const parts = String(text || "")
+    .split(VARIANT_SEP)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parts.length > 1 ? parts : parts[0] || "";
+}
 
 // RFC 4180 CSV：支援引號、引號內的逗號與換行、"" 跳脫。回傳二維陣列。
 function parseCSV(text) {
@@ -82,13 +93,13 @@ function parseLedger(text) {
 
 // rows：parseCSV 的結果（含標題列）。existing：{ levelId: { levelId, nodes } }。
 // 回傳 { levels, report }，report = { errors, warnings, summary }；每則訊息都盡量附上 CSV 列號（標題列為第 1 列）。
-function buildFromCSV(rows, { strategies, stakeholders, missions, existing }) {
+function buildFromCSV(rows, { strategies, stakeholders, missions, prologue, existing }) {
   const errors = [];
   const warnings = [];
   const strategyIds = new Set(strategies.map((s) => s.id));
   const roleIds = new Set(stakeholders.map((s) => s.id));
   const startNodes = {};
-  missions.forEach((m) => m.levels.forEach((l) => (startNodes[l.id] = l.startNode)));
+  missions.concat(prologue ? [prologue] : []).forEach((m) => m.levels.forEach((l) => (startNodes[l.id] = l.startNode)));
 
   if (!rows.length) return { levels: {}, report: { errors: ["CSV 是空的"], warnings, summary: [] } };
   const header = rows[0].map((h) => h.trim());
@@ -126,9 +137,9 @@ function buildFromCSV(rows, { strategies, stakeholders, missions, existing }) {
     const levelNodes = (csvNodes[r.level_id] = csvNodes[r.level_id] || new Map());
     let entry = levelNodes.get(r.node_id);
     if (!entry) {
-      entry = { row: rowNo, node: { id: r.node_id, speaker: r.speaker, line: r.line, options: [] }, optionRows: {} };
+      entry = { row: rowNo, rawLine: r.line, node: { id: r.node_id, speaker: r.speaker, line: parseVariants(r.line), options: [] }, optionRows: {} };
       levelNodes.set(r.node_id, entry);
-    } else if (entry.node.line !== r.line) {
+    } else if (entry.rawLine !== r.line) {
       warnings.push(`第 ${rowNo} 列：節點 ${r.node_id} 的台詞和第 ${entry.row} 列不一致，採用第 ${entry.row} 列的版本`);
     }
     if (entry.optionRows[r.option_id]) {
@@ -142,7 +153,7 @@ function buildFromCSV(rows, { strategies, stakeholders, missions, existing }) {
       text: r.option_text,
       base: Number(r.base.replace(/[−－]/g, "-").replace(/[＋]/g, "+")),
       ledger: ledger.entries,
-      reaction: r.reaction,
+      reaction: parseVariants(r.reaction),
       next: r.next,
     };
     if (r.source || r.realism) option.source = { from: r.source, realism: r.realism };
@@ -233,6 +244,7 @@ function importFiles(csvFiles, { dataDir, write }) {
     strategies: readJSON(path.join(dataDir, "strategies.json")),
     stakeholders: readJSON(path.join(dataDir, "stakeholders.json")),
     missions: readJSON(path.join(dataDir, "missions.json")),
+    prologue: fs.existsSync(path.join(dataDir, "prologue.json")) ? readJSON(path.join(dataDir, "prologue.json")) : null,
     existing: {},
   };
   const dialoguesDir = path.join(dataDir, "dialogues");
@@ -301,4 +313,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { parseCSV, parseLedger, buildFromCSV, importFiles };
+module.exports = { parseCSV, parseLedger, parseVariants, buildFromCSV, importFiles };

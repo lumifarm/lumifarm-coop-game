@@ -1,25 +1,26 @@
 [
   {
     "id": "m1",
-    "title": "每兩週共購分裝",
+    "title": "定期共同購買",
+    "subtitle": "每兩週共購分裝",
     "icon": "🥬",
     "goal": "讓農友供應裸菜、據點提供空間、小家庭加入預購，每兩週跑一次",
     "playerRole": "organizer",
     "playable": true,
-    "note": "關卡二、三目前只有一個開場節點（骨架），門檻暫時設為 50；補齊工作坊內容後改回 70（刪掉 passThreshold 即可）。",
     "levels": [
       { "id": "m1_l1", "npc": "farmer", "startNode": "m1_l1_n1" },
-      { "id": "m1_l2", "npc": "venue", "startNode": "m1_l2_n1", "passThreshold": 50 },
-      { "id": "m1_l3", "npc": "consumer", "startNode": "m1_l3_n1", "passThreshold": 50 }
+      { "id": "m1_l2", "npc": "venue", "startNode": "m1_l2_n1" },
+      { "id": "m1_l3", "npc": "consumer", "startNode": "m1_l3_n1" }
     ]
   },
   {
     "id": "m2",
-    "title": "學校午餐用在地友善菜",
+    "title": "定期辦理食農教育",
+    "subtitle": "學校午餐用在地友善菜",
     "icon": "🍱",
-    "goal": "讓學校願意試辦、團膳業者願意調整採購、公部門願意支持",
+    "goal": "讓學校願意試辦、團膳業者願意調整採購、公部門願意支持，讓孩子吃得到、也學得到",
     "playerRole": "organizer",
-    "playable": false,
+    "playable": true,
     "levels": [
       { "id": "m2_l1", "npc": "school", "startNode": "m2_l1_n1" },
       { "id": "m2_l2", "npc": "distributor", "startNode": "m2_l2_n1" },
@@ -28,13 +29,14 @@
   },
   {
     "id": "m3",
-    "title": "讓社群營運可以長久",
+    "title": "定期舉辦推廣教育活動",
+    "subtitle": "讓社群營運可以長久",
     "icon": "🔁",
-    "goal": "讓組織者公開營運費、農友成為社員、據點分擔一部分工作",
-    "playerRole": "consumer",
-    "playable": false,
+    "goal": "和地方社群合辦每月活動，讓農友成為社員與講師、據點分擔場務；你也要公開營運費，不再一個人扛",
+    "playerRole": "organizer",
+    "playable": true,
     "levels": [
-      { "id": "m3_l1", "npc": "organizer", "startNode": "m3_l1_n1" },
+      { "id": "m3_l1", "npc": "community", "startNode": "m3_l1_n1" },
       { "id": "m3_l2", "npc": "farmer", "startNode": "m3_l2_n1" },
       { "id": "m3_l3", "npc": "venue", "startNode": "m3_l3_n1" }
     ]

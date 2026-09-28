@@ -1,0 +1,360 @@
+{
+  "levelId": "m2_l2",
+  "nodes": [
+    {
+      "id": "m2_l2_n1",
+      "speaker": "distributor",
+      "line": [
+        "學校要換在地菜？規格、價格、數量，你一樣一樣說給我聽。",
+        "又是學校丟過來的要求？我們的合約價是一年前簽的，現在要改很麻煩。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "先從每週一次、一道配菜開始，一次大約 60 公斤，三個農友排得出來。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "60 公斤……這個量可以試。",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "如果農友那週缺貨，我們負責調到替代品，不讓你開天窗。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "有人負責補貨，我比較敢試。",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "用在地食材，你們下一次投標可以加分。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "投標加分，這個老闆會聽。",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "你們賺孩子的錢，應該多照顧一下在地。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "我們賺的是很薄的利潤，你知道嗎？",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "學校和家長會都已經同意試辦了。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "學校那邊都同意了？那我不好說不。",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "benefit",
+          "text": "規格和價格都由你們定，農友照著配合。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 15
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "這樣最好，我們照舊流程走。",
+          "next": "m2_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l2_n2",
+      "speaker": "distributor",
+      "line": [
+        "農友的菜大小不一，我們的切菜機只吃標準規格。",
+        "你知道規格外的菜，我們中央廚房要多花多少人工處理嗎？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "規格外的菜我們先在產地粗處理，送到你這裡可以直接進切菜機。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "先處理好的話，就沒問題。",
+          "next": "m2_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "粗處理的人工費，我們、農友和你們三方各出一點。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "distributor",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "三方各出一點，我可以回去問問。",
+          "next": "m2_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "規格外的菜價格比較低，其實可以幫你們省成本。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "價格低的話，那我們多用一些。",
+          "next": "m2_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "機器是死的人是活的，你們調整一下嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "你來調看看，一天 800 份餐。",
+          "next": "m2_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "有一家團膳已經這樣做了半年，我可以帶你去看。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有人做過？那我去看看。",
+          "next": "m2_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l2_n3",
+      "speaker": "distributor",
+      "line": [
+        "好，最後一個問題：萬一價格比現在高，差額誰吸收？",
+        "老闆一定會問我：這樣做，公司多賺還是多賠？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "差額每餐不到 2 元，我們把帳攤開，由公部門補助和你們一起分。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "攤開來看，其實沒想像中多。",
+          "next": "m2_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "試辦期間的差額先由共購的營運費補，半年後再重談。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "有人先補，我可以跟老闆交代。",
+          "next": "m2_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "我們幫你們在學校和家長面前宣傳，這是很好的企業形象。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "形象是加分啦，但要能換成訂單。",
+          "next": "m2_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "為了孩子，公司少賺一點又不會怎樣。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "少賺一點，我就要少發一個人的薪水。",
+          "next": "m2_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "差額讓農友降價吸收，你們不用改。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 15
+            }
+          ],
+          "reaction": "那當然沒問題。",
+          "next": "m2_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l2_end",
+      "end": true
+    }
+  ]
+}

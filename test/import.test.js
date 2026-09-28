@@ -3,10 +3,11 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { parseCSV, parseLedger, importFiles } = require("../tools/import-dialogues.js");
+const { parseCSV, parseLedger, parseVariants, importFiles } = require("../tools/import-dialogues.js");
 const { Engine, DATA_DIR } = require("./helpers");
 
-const EXAMPLE = path.join(__dirname, "..", "content", "examples", "example.csv");
+const CONTENT = path.join(__dirname, "..", "content");
+const EXAMPLE = path.join(CONTENT, "examples", "example.csv");
 const HEADER = "level_id,node_id,speaker,line,option_id,strategy,option_text,base,ledger,reaction,next,source,realism";
 
 // 複製 data/ 到暫存資料夾，避免測試動到真正的內容
@@ -36,7 +37,24 @@ test("parseLedger 解析多筆、全形符號與錯誤格式", () => {
   assert.deepEqual(parseLedger("").entries, []);
 });
 
-test("範例 CSV 匯入成正確的 JSON，取代「待補」節點", () => {
+test("parseVariants 用 || 分隔多個版本", () => {
+  assert.deepEqual(parseVariants("一||二 || 三"), ["一", "二", "三"]);
+  assert.equal(parseVariants("只有一個"), "只有一個");
+  assert.equal(parseVariants(""), "");
+});
+
+test("content/ 的劇本 CSV 和 data/dialogues 的 JSON 保持同步", () => {
+  const files = fs.readdirSync(CONTENT).filter((f) => f.endsWith(".csv")).map((f) => path.join(CONTENT, f));
+  assert.ok(files.length > 0);
+  const { levels, report } = importFiles(files, { dataDir: tempData(), write: false });
+  assert.deepEqual(report.errors, []);
+  for (const [levelId, level] of Object.entries(levels)) {
+    const committed = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "dialogues", `${levelId}.json`), "utf8"));
+    assert.deepEqual(level, committed, `${levelId} 和 CSV 不一致，請執行 npm run import-dialogues`);
+  }
+});
+
+test("範例 CSV 匯入成正確的 JSON，取代同 id 的節點", () => {
   const dir = tempData();
   const { report } = importFiles([EXAMPLE], { dataDir: dir, write: true });
   assert.deepEqual(report.errors, []);
@@ -45,7 +63,7 @@ test("範例 CSV 匯入成正確的 JSON，取代「待補」節點", () => {
   ]);
 
   const json = JSON.parse(fs.readFileSync(path.join(dir, "dialogues", "m1_l2.json"), "utf8"));
-  assert.deepEqual(json.nodes.map((n) => n.id), ["m1_l2_n1", "m1_l2_n2", "m1_l2_end"]);
+  assert.deepEqual(json.nodes.map((n) => n.id), ["m1_l2_n1", "m1_l2_n2", "m1_l2_n3", "m1_l2_end"]);
   const n2 = json.nodes[1];
   assert.equal(n2.todo, undefined);
   assert.equal(n2.speaker, "venue");
@@ -67,7 +85,7 @@ test("範例 CSV 匯入成正確的 JSON，取代「待補」節點", () => {
 
   // 匯入後的資料引擎可以直接玩：關卡二變成兩回合
   const raw = {};
-  ["config", "strategies", "stakeholders", "missions", "events", "endings"].forEach(
+  ["config", "strategies", "stakeholders", "missions", "prologue", "events", "incidents", "endings"].forEach(
     (n) => (raw[n] = JSON.parse(fs.readFileSync(path.join(dir, `${n}.json`), "utf8")))
   );
   raw.dialogues = {};
@@ -75,8 +93,9 @@ test("範例 CSV 匯入成正確的 JSON，取代「待補」節點", () => {
     (id) => (raw.dialogues[id] = JSON.parse(fs.readFileSync(path.join(dir, "dialogues", `${id}.json`), "utf8")))
   );
   const data = Engine.indexData(raw);
-  let state = Engine.createGame(data, "m1");
-  for (const id of ["C", "A", "B", "A"]) state = Engine.choose(data, state, id).state;
+  const rng = () => 0.5;
+  let state = Engine.createGame(data, "m1", rng);
+  for (const id of ["C", "A", "B", "A"]) state = Engine.choose(data, state, id, rng).state;
   assert.equal(state.levelIndex, 1);
   assert.equal(state.nodeId, "m1_l2_n2");
 });
@@ -118,17 +137,18 @@ test("同一節點台詞不一致時列出警告", () => {
 
 test("新關卡：自動建立結束節點；走不到結束節點會報錯", () => {
   const dir = tempData();
-  const ok = writeCSV(dir, ["m2_l1,m2_l1_n1,school,台詞,A,common_value,選項,5,school.benefit+5,反應,m2_l1_end,,"]);
+  const ok = writeCSV(dir, ["x_l1,x_l1_n1,school,台詞,A,common_value,選項,5,school.benefit+5,反應,x_l1_end,,"]);
   const good = importFiles([ok], { dataDir: dir, write: true });
   assert.deepEqual(good.report.errors, []);
-  assert.deepEqual(good.report.summary[0].added, 1);
-  const json = JSON.parse(fs.readFileSync(path.join(dir, "dialogues", "m2_l1.json"), "utf8"));
-  assert.deepEqual(json.nodes.map((n) => n.id), ["m2_l1_n1", "m2_l1_end"]);
+  assert.equal(good.report.summary[0].added, 1);
+  assert.match(good.report.warnings.join("\n"), /missions\.json 裡找不到這個關卡/);
+  const json = JSON.parse(fs.readFileSync(path.join(dir, "dialogues", "x_l1.json"), "utf8"));
+  assert.deepEqual(json.nodes.map((n) => n.id), ["x_l1_n1", "x_l1_end"]);
 
   const loop = writeCSV(dir, [
-    "m2_l2,m2_l2_n1,distributor,台詞,A,calc,選項,5,,反應,m2_l2_n2,,",
-    "m2_l2,m2_l2_n2,distributor,台詞,A,calc,選項,5,,反應,m2_l2_n1,,",
+    "x_l2,x_l2_n1,distributor,台詞,A,calc,選項,5,,反應,x_l2_n2,,",
+    "x_l2,x_l2_n2,distributor,台詞,A,calc,選項,5,,反應,x_l2_n1,,",
   ]);
   const bad = importFiles([loop], { dataDir: dir, write: false });
-  assert.match(bad.report.errors.join("\n"), /關卡 m2_l2：沒有結束節點/);
+  assert.match(bad.report.errors.join("\n"), /關卡 x_l2：沒有結束節點/);
 });

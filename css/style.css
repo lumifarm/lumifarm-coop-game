@@ -1009,6 +1009,145 @@ button.mission-card:hover {
   color: var(--color-ink-soft);
 }
 
+/* ---------- 故事、關係、突發狀況、結局收集 ---------- */
+
+.story p {
+  margin: 0 0 10px;
+}
+
+.story p:first-child {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.how-to-wrap {
+  margin-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.how-to-wrap summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.mission-sub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
+.rel-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0 8px;
+  margin-left: 4px;
+  border-radius: 999px;
+  vertical-align: middle;
+  background: var(--color-border);
+  color: var(--color-ink-soft);
+}
+
+.rel-tag--ally {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.rel-tag--rift {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.rel-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.rel-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--color-bg);
+}
+
+.good-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.88rem;
+}
+
+.incident {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px dashed var(--color-warn);
+  background: #fdf5e6;
+  animation: pop 0.35s ease-out;
+}
+
+.incident p {
+  margin: 4px 0;
+}
+
+.incident-kicker {
+  font-weight: 700;
+  color: var(--color-warn);
+}
+
+.incident-effect {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.coll-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.coll-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font-size: 0.88rem;
+}
+
+.coll-list li.got {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.coll-icon {
+  font-size: 1.3rem;
+}
+
+.ending--burnout h2,
+.ending--captured h2 {
+  color: var(--color-danger);
+}
+
 /* ---------- 主持模式（投影） ---------- */
 
 html.host {

@@ -1,11 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { Engine, loadRaw, loadData, play } = require("./helpers");
+const { Engine, loadRaw, loadData, play, fixedRng } = require("./helpers");
 
 const burden = (state, role) => Engine.burden(state.ledger, role);
 const trustPath = (results) => [results[0].trustBefore, ...results.map((r) => r.trustAfter)];
+// 依序回傳指定值的 rng，用完後固定回傳 0.5
+const seq = (...values) => () => (values.length ? values.shift() : 0.5);
 
-test.describe("規格「測試路徑」：關卡一", () => {
+test.describe("規格「測試路徑」：任務一關卡一", () => {
   const data = loadData();
 
   test("路徑 1：C → n2b A → n3 B 說服成功，帳本平衡", () => {
@@ -23,21 +25,16 @@ test.describe("規格「測試路徑」：關卡一", () => {
     assert.deepEqual(trustPath(results), [40, 65, 70, 70]);
     assert.equal(results[2].levelPassed, true);
     assert.deepEqual(state.ledger.farmer, { cost: 30, benefit: 10 });
-    assert.equal(burden(state, "farmer"), 20);
     assert.deepEqual(results[2].events.map((e) => e.id), ["ev_farmer_exit"]);
-    // 事件卡讓下一關開局信任度 −10
     assert.equal(state.levelIndex, 1);
-    assert.equal(state.trust, 30);
+    assert.equal(state.trust, 30); // 事件卡：下一關開局 −10
   });
 
   test("路徑 3：A → n2a C 信任度掉到 10，立即失敗", () => {
     const { state, results } = play(data, ["A", "C"]);
     assert.deepEqual(trustPath(results), [40, 25, 10]);
-    assert.equal(results[1].levelEnded, true);
-    assert.equal(results[1].levelPassed, false);
     assert.equal(results[1].endReason, "collapse");
     assert.equal(state.ledger.farmer.cost, 10);
-    assert.equal(state.finished, true);
     assert.equal(state.ending.id, "fail");
   });
 
@@ -46,10 +43,8 @@ test.describe("規格「測試路徑」：關卡一", () => {
     assert.deepEqual(trustPath(results), [40, 50, 75, 60]);
     assert.equal(results[2].levelPassed, false);
     assert.equal(results[2].endReason, "end");
-    assert.equal(state.ledger.organizer.cost, 20);
     assert.equal(burden(state, "organizer"), 20);
     assert.equal(state.ending.id, "fail");
-    // 最後一關（因失敗而結束）後才觸發的事件，放到結局尾聲
     assert.deepEqual(state.epilogueEvents.map((e) => e.id), ["ev_organizer_burnout"]);
   });
 });
@@ -57,16 +52,31 @@ test.describe("規格「測試路徑」：關卡一", () => {
 test.describe("信任度計算", () => {
   const data = loadData();
 
-  test("每個選項的變化 = 基礎值 + 對象好感值", () => {
+  test("每個選項的變化 = 基礎值 + 對象好感值（所有關卡、包含序章）", () => {
     for (const levelId of Object.keys(data.nodes)) {
-      const mission = data.missions.find((m) => m.levels.some((l) => l.id === levelId));
-      const npc = mission.levels.find((l) => l.id === levelId).npc;
+      const npc = Engine.findLevel(data, levelId).npc;
       for (const node of Object.values(data.nodes[levelId])) {
         for (const option of node.options || []) {
           const d = Engine.trustDelta(data, npc, option);
-          assert.equal(d.delta, option.base + data.stakeholdersById[npc].affinity[option.strategy]);
+          assert.equal(d.delta, option.base + data.stakeholdersById[npc].affinity[option.strategy], `${node.id} ${option.id}`);
         }
       }
+    }
+  });
+
+  test("臨場反應在 ±trustJitter 之間，並加進信任度變化", () => {
+    const J = data.config.trustJitter;
+    let state = Engine.createGame(data, "m1", fixedRng);
+    const low = Engine.choose(data, state, "C", seq(0)).result; // 25 − 5
+    assert.equal(low.jitter, -J);
+    assert.equal(low.delta, 25 - J);
+    const high = Engine.choose(data, state, "C", seq(0.9999)).result;
+    assert.equal(high.jitter, J);
+    assert.equal(high.trustAfter, 40 + 25 + J);
+    for (let i = 0; i < 200; i++) {
+      const r = Engine.choose(data, state, "C").result;
+      assert.ok(r.jitter >= -J && r.jitter <= J);
+      assert.equal(r.delta, r.base + r.affinity + r.jitter);
     }
   });
 
@@ -74,61 +84,200 @@ test.describe("信任度計算", () => {
     const raw = loadRaw();
     raw.config.trustStart = 95;
     const { results } = play(Engine.indexData(raw), ["C"]);
-    assert.equal(results[0].delta, 25);
     assert.equal(results[0].trustAfter, 100);
 
     const raw2 = loadRaw();
     raw2.config.trustStart = 12;
-    raw2.config.failThreshold = -1; // 讓它不會立即失敗，才看得到下限
-    const out = play(Engine.indexData(raw2), ["A"]);
-    assert.equal(out.results[0].trustAfter, 0);
+    raw2.config.failThreshold = -1;
+    assert.equal(play(Engine.indexData(raw2), ["A"]).results[0].trustAfter, 0);
   });
 
   test("信任度剛好等於失敗門檻（含）就立即失敗", () => {
     const raw = loadRaw();
     raw.config.trustStart = 25; // A：−15 → 10
-    const { results, state } = play(Engine.indexData(raw), ["A"]);
+    const { results } = play(Engine.indexData(raw), ["A"]);
     assert.equal(results[0].trustAfter, 10);
     assert.equal(results[0].endReason, "collapse");
-    assert.equal(state.levelResults.length, 1);
   });
 
   test("超過回合上限視為走到結束節點", () => {
     const raw = loadRaw();
     raw.config.maxTurns = 2;
     const { results } = play(Engine.indexData(raw), ["C", "A"]);
-    assert.equal(results[1].levelEnded, true);
     assert.equal(results[1].endReason, "max_turns");
-    assert.equal(results[1].levelPassed, true); // 85 ≥ 70
+    assert.equal(results[1].levelPassed, true);
   });
 
-  test("「待補」節點直接導向關卡結束，並套用關卡自己的門檻", () => {
-    const data = loadData();
-    const { results, state } = play(data, ["C", "A", "B", "B"]); // 關卡二選 B：40 + 15 = 55
-    const r = results[3];
-    assert.equal(r.levelId, "m1_l2");
-    assert.equal(r.levelEnded, true);
-    assert.equal(r.levelPassed, true);
-    assert.equal(state.levelResults[1].threshold, 50);
+  test("「待補」節點直接導向關卡結束", () => {
+    const raw = loadRaw();
+    const l2 = raw.dialogues.m1_l2.nodes;
+    l2.splice(l2.findIndex((n) => n.id === "m1_l2_n2"), 1, { id: "m1_l2_n2", todo: true });
+    const { results } = play(Engine.indexData(raw), ["C", "A", "B", "A"]);
+    assert.equal(results[3].levelId, "m1_l2");
+    assert.equal(results[3].levelEnded, true);
+    assert.equal(results[3].endReason, "end");
+  });
+});
+
+test.describe("隨機選項與台詞", () => {
+  const data = loadData();
+
+  test("每個節點顯示 optionsShown 個選項，而且至少有一個好選項", () => {
+    const n = data.config.optionsShown;
+    for (const levelId of Object.keys(data.nodes)) {
+      const npc = Engine.findLevel(data, levelId).npc;
+      for (const node of Object.values(data.nodes[levelId])) {
+        if (!node.options) continue;
+        const hasGood = node.options.some((o) => Engine.trustDelta(data, npc, o).delta >= data.config.goodOptionMin);
+        for (let i = 0; i < 100; i++) {
+          const shown = Engine.drawOptions(data, npc, node, Math.random);
+          assert.equal(shown.length, Math.min(n, node.options.length));
+          assert.equal(new Set(shown).size, shown.length, "不重複");
+          if (hasGood) {
+            const good = shown.some(
+              (id) => Engine.trustDelta(data, npc, node.options.find((o) => o.id === id)).delta >= data.config.goodOptionMin
+            );
+            assert.ok(good, `${node.id} 抽出的選項沒有好選項`);
+          }
+        }
+      }
+    }
+  });
+
+  test("選項池會隨機變化", () => {
+    const node = data.nodes.m1_l1.m1_l1_n1; // 6 個選項
+    const seen = new Set();
+    for (let i = 0; i < 100; i++) seen.add(Engine.drawOptions(data, "farmer", node, Math.random).slice().sort().join());
+    assert.ok(seen.size > 3);
+  });
+
+  test("多版本台詞會隨機出現其中一個", () => {
+    const lines = data.nodes.m1_l2.m1_l2_n1.line;
+    assert.ok(Array.isArray(lines) && lines.length === 2);
+    const seen = new Set();
+    for (let i = 0; i < 50; i++) {
+      // 關卡一走 C → A → B 一定過關，接著進入關卡二的開場節點
+      const { state } = play(data, ["C", "A", "B"], { rng: Math.random });
+      assert.equal(state.nodeId, "m1_l2_n1");
+      assert.ok(lines.includes(state.line));
+      seen.add(state.line);
+    }
+    assert.equal(seen.size, 2);
+  });
+});
+
+test.describe("突發狀況", () => {
+  test("觸發時改變信任度與帳本，每關最多一次，同一張一局一次", () => {
+    const raw = loadRaw();
+    raw.config.incidentChance = 1;
+    raw.config.trustJitter = 0;
+    raw.incidents = [
+      { id: "x1", title: "t", text: "t", effect: { trust: -5, ledger: [{ role: "farmer", field: "cost", delta: 5 }] } },
+      { id: "x2", title: "t", text: "t", roles: ["consumer"], effect: { trust: 5 } },
+    ];
+    const data = Engine.indexData(raw);
+    let state = Engine.createGame(data, "m1", fixedRng);
+    let r = Engine.choose(data, state, "C", fixedRng);
+    assert.equal(r.result.incident.id, "x1");
+    assert.equal(r.result.trustAfterChoice, 65);
+    assert.equal(r.result.trustAfter, 60);
+    assert.equal(r.state.ledger.farmer.cost, 5);
+    // 同一關第二回合不會再觸發
+    r = Engine.choose(data, r.state, "A", fixedRng);
+    assert.equal(r.result.incident, null);
+    // 關卡二（據點）：x1 已用過，x2 只限消費者 → 沒有可用的突發狀況
+    r = Engine.choose(data, r.state, "B", fixedRng);
+    r = Engine.choose(data, r.state, "A", fixedRng);
+    assert.equal(r.result.levelId, "m1_l2");
+    assert.equal(r.result.incident, null);
+  });
+
+  test("機率為 0 時不會觸發", () => {
+    const raw = loadRaw();
+    raw.config.incidentChance = 0;
+    const data = Engine.indexData(raw);
+    for (let i = 0; i < 50; i++) {
+      let s = Engine.createGame(data, "m1");
+      while (!s.finished) {
+        const r = Engine.choose(data, s, s.shownOptions[0]);
+        assert.equal(r.result.incident, null);
+        s = r.state;
+      }
+    }
+  });
+});
+
+test.describe("序章與關係", () => {
+  const data = loadData();
+
+  function playPrologue(choices) {
+    let state = Engine.createGame(data, null, fixedRng);
+    const results = [];
+    for (const id of choices) {
+      const out = Engine.choose(data, state, id, fixedRng);
+      state = out.state;
+      results.push(out.result);
+    }
+    return { state, results };
+  }
+
+  test("序章依序拜訪四位，不會輸，結束後進入選路線", () => {
+    const { state, results } = playPrologue(["C", "C", "B", "A", "A", "A", "B", "F"]);
+    assert.deepEqual(state.prologueResults.map((r) => r.npc), ["farmer", "venue", "distributor", "community"]);
+    assert.equal(state.stage, "choose");
+    assert.equal(results[7].prologueDone, true);
+    assert.equal(state.finished, false);
+  });
+
+  test("信任度決定關係：夥伴、認識、疏遠", () => {
+    // 農友：C(+20) C(+20) → 80 夥伴；據點：E(−15) D(−15) → 10 疏遠；通路：E(+5) C(+10) → 55 認識；社群：B F → 80 夥伴
+    const { state } = playPrologue(["C", "C", "E", "D", "E", "C", "B", "F"]);
+    assert.deepEqual(
+      state.prologueResults.map((r) => [r.npc, r.relation]),
+      [["farmer", "ally"], ["venue", "rift"], ["distributor", "acquainted"], ["community", "ally"]]
+    );
+  });
+
+  test("序章中途信任度掉到 10 以下只會結束那次拜訪", () => {
+    // 據點 E：40 − 15 = 25，D：25 − 15 = 10 → 走人，但遊戲繼續
+    const { state, results } = playPrologue(["C", "C", "E", "D"]);
+    assert.equal(results[3].endReason, "collapse");
+    assert.equal(state.stage, "prologue");
+    assert.equal(Engine.currentLevel(data, state).npc, "distributor");
+  });
+
+  test("路線上遇到夥伴開局 +10、疏遠 −10，帳本延續序章", () => {
+    const { state } = playPrologue(["C", "C", "E", "D", "E", "C", "B", "F"]);
+    const m1 = Engine.startRoute(data, state, "m1", fixedRng); // 第一關農友是夥伴
+    assert.equal(m1.trust, 50);
+    assert.deepEqual(m1.levelStart, { base: 40, event: 0, relation: 10 });
+    assert.deepEqual(m1.ledger, state.ledger);
+    const m3 = Engine.startRoute(data, state, "m3", fixedRng); // 第一關地方社群是夥伴
+    assert.equal(m3.trust, 50);
+    // 走 m1 到據點（疏遠）
+    let s = m1;
+    for (const id of ["C", "A", "B"]) s = Engine.choose(data, s, id, fixedRng).state;
+    assert.equal(Engine.currentLevel(data, s).npc, "venue");
+    assert.equal(s.levelStart.relation, -10);
+  });
+
+  test("跳過序章：沒有關係加成", () => {
+    const s = Engine.createGame(data, "m2", fixedRng);
+    assert.equal(s.stage, "route");
+    assert.equal(s.trust, 40);
+    assert.deepEqual(s.relations, {});
   });
 });
 
 test.describe("事件卡", () => {
-  test("burden ≥ 20 觸發對應角色的事件卡，同一張卡一局只出現一次", () => {
-    const data = loadData();
-    // 路徑 2 過關卡一（農友 burden 20）→ 關卡二選 A（信任 30+20=50 過關）
-    const { state, results } = play(data, ["C", "B", "C", "A"]);
-    assert.deepEqual(results[2].events.map((e) => e.id), ["ev_farmer_exit"]);
-    // 關卡二結束時農友 burden 仍是 20，但事件卡已經用過，不會再抽
-    assert.equal(burden(state, "farmer"), 20);
-    assert.deepEqual(results[3].events, []);
-    assert.deepEqual(state.firedEvents, ["ev_farmer_exit"]);
-  });
+  const data = loadData();
 
-  test("burden 未達 20 不會觸發", () => {
-    const data = loadData();
-    const { results } = play(data, ["C", "A", "B"]); // consumer burden 15
-    assert.deepEqual(results[2].events, []);
+  test("burden ≥ 20 觸發對應角色的事件卡，同一張卡一局只出現一次", () => {
+    const { state, results } = play(data, ["C", "B", "C", "A", "A", "A"]);
+    assert.deepEqual(results[2].events.map((e) => e.id), ["ev_farmer_exit"]);
+    assert.ok(burden(state, "farmer") >= 20);
+    assert.deepEqual(results[5].events, []);
+    assert.deepEqual(state.firedEvents, ["ev_farmer_exit"]);
   });
 
   test("事件卡效果可以在資料裡改，不需改程式", () => {
@@ -140,62 +289,69 @@ test.describe("事件卡", () => {
   });
 });
 
-test.describe("結局判定", () => {
+test.describe("五種結局", () => {
   const data = loadData();
+  const cases = [
+    ["m1", "just", "A,A,D,A,A,A,A,F,A"],
+    ["m1", "surface", "A,A,D,A,A,A,A,A,A"],
+    ["m1", "burnout", "A,A,D,A,A,A,A,A,C"],
+    ["m1", "captured", "D,E,B,A,A,A,A,A,A"],
+    ["m1", "fail", "A,A,A"],
+    ["m2", "just", "A,A,A,A,A,A,A,B,A"],
+    ["m2", "surface", "A,A,A,A,A,A,A,A,A"],
+    ["m2", "burnout", "A,A,A,A,A,A,A,A,B"],
+    ["m2", "captured", "A,A,A,A,A,A,A,D,D"],
+    ["m2", "fail", "A,A,A,A,A,A,A,A,E"],
+    ["m3", "just", "A,A,A,A,A,A,A,A,A"],
+    ["m3", "surface", "A,A,A,A,A,A,C,B,A"],
+    ["m3", "burnout", "A,A,A,A,E,C,A,B,A"],
+    ["m3", "fail", "A,A,A,A,A,A,A,A,E"],
+  ];
+  for (const [missionId, ending, path] of cases) {
+    test(`${missionId}：${path} → ${ending}`, () => {
+      const { state } = play(data, path.split(","), { missionId });
+      assert.equal(state.finished, true);
+      assert.equal(state.ending.id, ending);
+    });
+  }
 
-  test("公正轉型：三關都成功、出場角色都付出 ≥ 5、沒有人負擔 ≥ 20", () => {
-    // D → n2a B → n3 B，關卡二 A，關卡三 B
-    const { state } = play(data, ["D", "B", "B", "A", "B"]);
-    assert.equal(state.finished, true);
-    assert.deepEqual(state.levelResults.map((r) => r.passed), [true, true, true]);
-    assert.equal(state.ending.id, "just");
-    for (const role of ["farmer", "venue", "consumer", "organizer"]) {
+  test("公正轉型：三關都成功、出場角色都付出 ≥ 5、沒有人負擔 ≥ 20、沒有被收編", () => {
+    const { state } = play(data, "A,A,D,A,A,A,A,F,A".split(","));
+    for (const role of Engine.castOf(data.missionsById.m1)) {
       assert.ok(state.ledger[role].cost >= 5, `${role} cost`);
       assert.ok(burden(state, role) < 20, `${role} burden`);
     }
   });
 
-  test("表面成功：三關都成功，但有角色從頭到尾沒改變", () => {
-    const { state } = play(data, ["C", "A", "B", "B", "B"]);
-    assert.equal(state.ending.id, "surface");
-    assert.deepEqual(state.ending.unchanged, ["venue", "organizer"]);
-    assert.deepEqual(state.ending.overburdened, []);
+  test("一個人的合作社：小光負擔 ≥ 20", () => {
+    const { state } = play(data, "A,A,D,A,A,A,A,A,C".split(","));
+    assert.ok(burden(state, "organizer") >= 20);
   });
 
-  test("表面成功：三關都成功，但有角色負擔 ≥ 20", () => {
-    // 路徑 2 → 關卡二 A（剛好 50 過關）→ 關卡三 B
-    const { state } = play(data, ["C", "B", "C", "A", "B"]);
-    assert.deepEqual(state.levelResults.map((r) => r.passed), [true, true, true]);
-    assert.equal(state.ending.id, "surface");
-    assert.deepEqual(state.ending.overburdened, ["farmer"]);
+  test("被收編：通路拿到的比付出多 15 以上", () => {
+    const { state } = play(data, "D,E,B,A,A,A,A,A,A".split(","));
+    assert.deepEqual(state.ending.captured, ["distributor"]);
+    assert.ok(-burden(state, "distributor") >= 15);
   });
 
-  test("轉型失敗：任一關未說服成功", () => {
-    // 關卡二選 C（只講理念）：40 − 15 = 25 < 50
-    const { state, results } = play(data, ["C", "A", "B", "C"]);
-    assert.equal(results[3].levelPassed, false);
-    assert.equal(state.finished, true);
-    assert.equal(state.ending.id, "fail");
-    assert.equal(state.levelResults.length, 2);
+  test("m3 路線上沒有通路：被收編只會來自序章讓通路主導定價", () => {
+    let state = Engine.createGame(data, null, fixedRng);
+    for (const id of ["C", "C", "A", "A", "F", "D", "B", "F"]) state = Engine.choose(data, state, id, fixedRng).state;
+    assert.ok(-burden(state, "distributor") >= 15);
+    state = Engine.startRoute(data, state, "m3", fixedRng);
+    for (const id of "A,A,A,A,A,A,A,A,A".split(",")) state = Engine.choose(data, state, id, fixedRng).state;
+    assert.equal(state.ending.id, "captured");
   });
 
-  test("觸發事件卡後選次好的選項會失敗（骨架門檻 50）", () => {
-    const { state } = play(data, ["C", "B", "C", "B"]); // 30 + 15 = 45
-    assert.equal(state.ending.id, "fail");
-  });
-
-  test("修改 data 裡的門檻即可改變結果，不需改程式", () => {
-    const raw = loadRaw();
-    raw.missions[0].levels[0].passThreshold = 90;
-    const { state } = play(Engine.indexData(raw), ["C", "B", "C"]);
-    assert.equal(state.ending.id, "fail");
+  test("每種結局在 endings.json 都有對應文案", () => {
+    for (const id of ["just", "surface", "burnout", "captured", "fail"]) assert.ok(data.endingsById[id], id);
   });
 });
 
 test("choose 不修改傳入的 state", () => {
   const data = loadData();
-  const s0 = Engine.createGame(data, "m1");
+  const s0 = Engine.createGame(data, null);
   const snapshot = JSON.stringify(s0);
-  Engine.choose(data, s0, "C");
+  Engine.choose(data, s0, s0.shownOptions[0]);
   assert.equal(JSON.stringify(s0), snapshot);
 });

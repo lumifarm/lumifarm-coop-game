@@ -1,0 +1,247 @@
+{
+  "levelId": "p_farm",
+  "nodes": [
+    {
+      "id": "p_farm_n1",
+      "speaker": "farmer",
+      "line": [
+        "你就是那個在旁邊租地的年輕人？我們平常忙得要命，你找我有什麼事？",
+        "又是來談合作的？上一個說要合作的，最後連貨款都拖了三個月。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "common_value",
+          "text": "我也在旁邊種菜，知道這一行有多辛苦，想先來認識你。",
+          "base": 5,
+          "ledger": [],
+          "reaction": [
+            "你也有下田喔？那還算知道辛苦。",
+            "下田的人講話，我比較聽得進去。"
+          ],
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "我想先了解你一季的產量和被退貨的比例，看看有沒有我能幫忙消化的。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "你問得很實際。退貨大概一成吧，最怕的就是這個。",
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "我不是來下單的，是想知道你最怕什麼風險，之後大家一起想辦法分擔。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "最怕的就是種了沒人要。你要是能分擔這個，我們再談。",
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "我在社群有幾百個會員，可以幫你打廣告。",
+          "base": 0,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "廣告喔……之前也有人這樣說，後來就沒下文了。",
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "大家都該一起為友善農業努力，你一定也同意吧？",
+          "base": -5,
+          "ledger": [],
+          "reaction": [
+            "同意是同意，但口號不能當飯吃。",
+            "這種話我聽多了。"
+          ],
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "endorse",
+          "text": "隔壁的陳大哥說你種的菜很實在，是他推薦我來的。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "陳大哥喔，他人不錯。好吧，你說說看。",
+          "next": "p_farm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_farm_n2",
+      "speaker": "farmer",
+      "line": [
+        "講白一點，跟你合作，我能得到什麼？要付出什麼？",
+        "你說要大家團結，那我要先拿出什麼？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "先從小量開始，你開價，我記在帳本上，每一筆成本大家都看得到。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "公開帳本？這倒是第一次聽到。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "你只要出規格外的菜就好，賣不掉的算我的。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "賣不掉算你的？你撐得住嗎？不過我是可以試試。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "我們一起找幾個消費者先預付，量確定了你再採收。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "先付錢再採收，這樣我比較安心。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "你加入之後，我幫你把農場故事拍成影片。",
+          "base": 0,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "影片是不錯，可是我沒時間配合拍。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "一開始總要有人先犧牲一點嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "每次先犧牲的都是我們農民。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "endorse",
+          "text": "我會請區農會的輔導員一起來看，讓你放心。",
+          "base": 0,
+          "ledger": [],
+          "reaction": "有農會的人在，我比較放心一點。",
+          "next": "p_farm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_farm_end",
+      "end": true
+    }
+  ]
+}

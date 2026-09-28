@@ -1,0 +1,346 @@
+{
+  "levelId": "m3_l3",
+  "nodes": [
+    {
+      "id": "m3_l3_n1",
+      "speaker": "venue",
+      "line": [
+        "每個月辦活動，你們希望我們多做什麼？",
+        "借場地可以，但要我們員工幫忙，那就要另外算。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "benefit",
+          "text": "活動結束後的餐點由你們準備，我們照價付費。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有訂餐的話，我們當然歡迎。",
+          "next": "m3_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "場地佈置我們做，你們只要在活動那天幫忙收報名費。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "收報名費而已，可以。",
+          "next": "m3_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "前幾次活動結束後，店裡平均多了 8 桌客人。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "8 桌？這個數字我老闆會想聽。",
+          "next": "m3_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "在地店家本來就應該參與社區事務。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "本來就應該？房租也不會本來就少。",
+          "next": "m3_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "社區協會和國小都會在公告上寫你們是合作據點。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "上公告喔？那是不錯的曝光。",
+          "next": "m3_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l3_n2",
+      "speaker": "venue",
+      "line": [
+        "如果我們要分擔一部分場務，那我們能參與決定嗎？",
+        "我們不想只是借場地，也想知道這個合作以後要往哪走。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "據點也可以成為社員，一起在大會上投票。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "我們也能投票？那我願意多出一點力。",
+          "next": "m3_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "每季開一次夥伴會議，帳本和活動數據都攤開來談。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有定期檢討，這樣很好。",
+          "next": "m3_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "你們每月固定跟社群訂在地食材，價格比市價低。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "食材便宜又新鮮，這個好。",
+          "next": "m3_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "你們只要提供場地就好，決策交給我們。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "那我們就只是工具人？",
+          "next": "m3_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "另外兩個據點都已經是夥伴會議的成員了。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "其他店也在？那我們也加入。",
+          "next": "m3_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l3_n3",
+      "speaker": "venue",
+      "line": [
+        "好，最後說清楚：一年後，這件事要變成什麼樣子？",
+        "我要知道，我們現在付出的，一年後會換到什麼。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "common_value",
+          "text": "一年後，這裡會是整個社區認識食物的地方，大家記得的是你的店。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "被大家記得……聽起來不錯。",
+          "next": "m3_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "一年後，每月活動要能自給自足，據點每月多出至少 20 桌客人。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有具體目標，我比較好跟老闆報告。",
+          "next": "m3_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "一年後由各方輪流主辦，每個人的負擔都變輕，不會壓在誰身上。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "輪流主辦，這樣才走得久。",
+          "next": "m3_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "一年後，活動的餐飲全部交給你們承包，場務也由你們排班。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 15
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "全部交給我們？那一定要做。",
+          "next": "m3_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "一年後會怎樣不重要，重要的是現在一起努力。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "不重要？那我們在努力什麼？",
+          "next": "m3_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l3_end",
+      "end": true
+    }
+  ]
+}
