@@ -33,6 +33,17 @@
     return `<span class="rel-tag rel-tag--${rel}">${escapeHtml(label)}</span>`;
   }
 
+  // 場景插圖：圖片路徑都寫在 data/ 裡；讀不到圖時直接移除，不影響遊戲
+  function sceneImageHTML(src, cls) {
+    if (!src) return "";
+    return `<img class="scene-image ${cls || ""}" src="${escapeHtml(src)}" alt="" onerror="this.remove()" />`;
+  }
+
+  // 關卡可以用 scene 指定專屬插圖，否則用對象的通用場景圖
+  function levelScene(data, level) {
+    return level.scene || (data.stakeholdersById[level.npc] || {}).scene;
+  }
+
   function nextButton(label) {
     return `<button class="btn btn--primary btn--next" data-action="next">${escapeHtml(label || "下一步")}<span class="host-only key-hint">空白鍵</span></button>`;
   }
@@ -45,6 +56,7 @@
     const steps = (t.howToPlay || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
     return `
       <section class="card card--home">
+        ${sceneImageHTML(t.homeScene)}
         <div class="route-badge">路線二</div>
         <h2>${escapeHtml(t.title)}</h2>
         <p class="tagline">${escapeHtml(t.tagline)}</p>
@@ -69,8 +81,8 @@
     const visits = p.levels.map((l) => roleLabel(data, l.npc)).join(" → ");
     return `
       <section class="card">
-        <div class="card-icon">${p.icon || ""}</div>
-        <h2>${escapeHtml(p.title)}</h2>
+        ${sceneImageHTML(p.scene)}
+        <h2>${p.icon || ""} ${escapeHtml(p.title)}</h2>
         <p>${escapeHtml(data.texts.prologueIntro)}</p>
         <p class="mission-meta">拜訪順序：${visits}</p>
         <p class="muted small">序章結束時信任度 ≥ ${data.config.allyTrust} 會成為「夥伴」，之後在路線上相遇開局信任 ${signed(data.config.allyBonus)}；≤ ${data.config.riftTrust} 會「疏遠」，開局信任 ${signed(data.config.riftPenalty)}。</p>
@@ -99,6 +111,7 @@
           .map((l) => `${roleLabel(data, l.npc)}${relationTag(data, E().relationOf(data, relations[l.npc]))}`)
           .join(" → ");
         const body = `
+          ${sceneImageHTML(m.scene, "scene-image--thumb")}
           <div class="mission-head">
             <span class="mission-icon">${m.icon || ""}</span>
             <h3>${escapeHtml(m.title)}<span class="mission-sub">${escapeHtml(m.subtitle || "")}</span></h3>
@@ -174,6 +187,7 @@
       <section class="card">
         ${header}
         <ol class="route-map">${steps}</ol>
+        ${sceneImageHTML(levelScene(data, level), "scene-image--next")}
         ${notes.join("")}
         ${nextButton(`去找${npc.short}談（開局信任 ${state.trust}）`)}
       </section>
@@ -229,6 +243,7 @@
       .join("");
     return `
       <section class="card card--dialogue">
+        ${sceneImageHTML(levelScene(data, level))}
         ${npcHeaderHTML(data, state, level)}
         ${trustBarHTML(data, level, state.trust)}
         <div class="turn-count">第 ${state.turns + 1} 回合（最多 ${data.config.maxTurns} 回合）</div>
@@ -531,9 +546,9 @@
 
     return `
       <section class="card card--ending ending--${info.id}">
-        <div class="card-icon">${ending.icon || ""}</div>
+        ${sceneImageHTML(ending.image)}
         <p class="eyebrow">${escapeHtml(mission.title)}・結局</p>
-        <h2>${escapeHtml(ending.title)}</h2>
+        <h2>${ending.icon || ""} ${escapeHtml(ending.title)}</h2>
         <p class="ending-text">${escapeHtml(mainText)}</p>
         ${extra}
         ${epilogueHTML}

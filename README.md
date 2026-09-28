@@ -87,6 +87,7 @@ test/                      單元測試
 - **數值**（門檻、開局信任度、事件觸發值）：改 `data/config.json`。
 - **好感值**：改 `data/stakeholders.json` 的 `affinity`。信任度變化不存在對話資料裡，而是由引擎即時計算「選項基礎值 ＋ 對象好感值」，所以改好感值不用動每個選項。
 - **對話**：改 `content/01_小光劇本初稿.csv` 後執行 `npm run import-dialogues`。不要直接改 `data/dialogues/*.json`，下次匯入會被 CSV 蓋掉（有測試會檢查兩邊是否同步）。
+- **場景插圖**：放在 `images/`，路徑寫在資料檔裡：對象的通用場景圖是 `stakeholders.json` 的 `scene`（同一個對象的每一關都自動帶入）；想幫某一關換專屬插圖，就在 `missions.json` 或 `prologue.json` 的那一關加上 `scene`。路線封面是 `missions.json` 的 `scene`，結局圖是 `endings.json` 的 `image`，首頁圖是 `texts.json` 的 `homeScene`。圖片統一用 16:9 橫幅 webp；讀不到的圖會自動隱藏，不影響遊戲。其中 `self`、`producer`、`consumer`、`internal`、`both` 五張沿用自路線一。
 - **台詞多版本**：`line` 和 `reaction` 欄位用 `||` 分隔，例如 `你找我有什麼事？||又是來談合作的？`，遊戲會隨機挑一個。
 - **隨機幅度**：`config.json` 的 `trustJitter`（臨場反應 ±）、`optionsShown`（每次顯示幾句）、`goodOptionMin`（好選項的門檻）、`incidentChance`（每回合突發狀況機率）。
 - **待補節點**：`{ "id": "m1_l2_n2", "todo": true }` 代表還沒有內容，引擎走到這裡會直接結束關卡。CSV 匯入同 id 的節點後就會取代它。

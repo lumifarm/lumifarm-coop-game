@@ -1148,6 +1148,28 @@ button.mission-card:hover {
   color: var(--color-danger);
 }
 
+/* ---------- 場景插圖 ---------- */
+
+.scene-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: var(--color-border);
+}
+
+.scene-image--thumb {
+  aspect-ratio: 16 / 7;
+  margin-bottom: 10px;
+}
+
+.scene-image--next {
+  margin: 14px 0 0;
+}
+
 /* ---------- 主持模式（投影） ---------- */
 
 html.host {
@@ -1155,7 +1177,7 @@ html.host {
 }
 
 .host .app {
-  max-width: 1200px;
+  max-width: 1600px;
 }
 
 .host .bubble {
@@ -1172,9 +1194,23 @@ html.host {
 }
 
 @media (min-width: 1100px) {
-  .host .card--dialogue .options {
+  /* 投影時插圖放左邊、對話放右邊，選項不會被擠到畫面外 */
+  .host .card--dialogue {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  .host .card--dialogue > * {
+    grid-column: 2;
+  }
+
+  .host .card--dialogue > .scene-image {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 16px;
   }
 }
 

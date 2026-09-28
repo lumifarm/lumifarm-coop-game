@@ -348,6 +348,23 @@ test.describe("五種結局", () => {
   });
 });
 
+test("data/ 裡引用的插圖檔案都存在", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const raw = loadRaw();
+  const refs = [
+    raw.texts.homeScene,
+    raw.prologue.scene,
+    ...raw.stakeholders.map((s) => s.scene),
+    ...raw.missions.map((m) => m.scene),
+    ...raw.missions.flatMap((m) => m.levels.map((l) => l.scene)),
+    ...raw.endings.map((e) => e.image),
+  ].filter(Boolean);
+  assert.ok(refs.length >= 15);
+  for (const ref of refs) assert.ok(fs.existsSync(path.join(__dirname, "..", ref)), `找不到 ${ref}`);
+  for (const e of raw.endings) assert.ok(e.image, `結局 ${e.id} 沒有插圖`);
+});
+
 test("choose 不修改傳入的 state", () => {
   const data = loadData();
   const s0 = Engine.createGame(data, null);
