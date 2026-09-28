@@ -1,0 +1,14 @@
+{
+  "name": "lumifarm-transition-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "食農新日常 2.0｜轉型之路：說服產業鏈上的利害關係人，由帳本判定這場轉型是否公平。",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test test/*.test.js",
+    "import-dialogues": "node tools/import-dialogues.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

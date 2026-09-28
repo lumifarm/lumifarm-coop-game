@@ -1,0 +1,72 @@
+[
+  {
+    "id": "farmer",
+    "short": "農友",
+    "name": "契作型青農",
+    "icon": "🧑‍🌾",
+    "concern": "計畫外的訂單沒人買、價格被壓",
+    "redLine": "不低於契作價；不為不確定的訂單多種",
+    "hook": "上個月才被通路退了 200 斤菜",
+    "affinity": { "calc": 10, "share_risk": 15, "benefit": 5, "common_value": 0, "endorse": 5, "moralize": -10 }
+  },
+  {
+    "id": "consumer",
+    "short": "消費者",
+    "name": "雙薪小家庭",
+    "icon": "👨‍👩‍👧",
+    "concern": "沒時間、怕貴",
+    "redLine": "不願每次都花時間處理菜",
+    "hook": "下班到家已經七點，只想十分鐘煮好晚餐",
+    "affinity": { "calc": 0, "share_risk": 5, "benefit": 10, "common_value": 15, "endorse": 0, "moralize": -15 }
+  },
+  {
+    "id": "venue",
+    "short": "據點",
+    "name": "據點餐廳",
+    "icon": "🍵",
+    "concern": "來客數、不想增加人力",
+    "redLine": "不額外派員工",
+    "hook": "平日下午只有三桌客人",
+    "affinity": { "calc": 10, "share_risk": 0, "benefit": 15, "common_value": 0, "endorse": 5, "moralize": -10 }
+  },
+  {
+    "id": "organizer",
+    "short": "組織者",
+    "name": "社群組織者",
+    "icon": "📋",
+    "concern": "能不能撐下去",
+    "redLine": "不能永遠一個人扛",
+    "hook": "每場活動都是下班後自己準備",
+    "affinity": { "calc": 5, "share_risk": 10, "benefit": 0, "common_value": 10, "endorse": 0, "moralize": -5 }
+  },
+  {
+    "id": "distributor",
+    "short": "通路與團膳",
+    "name": "通路與團膳",
+    "icon": "🚚",
+    "concern": "規格、穩定供貨、成本",
+    "redLine": "不能斷貨",
+    "hook": "一天要出 800 份餐，少一箱菜就開天窗",
+    "affinity": { "calc": 15, "share_risk": 10, "benefit": 5, "common_value": 0, "endorse": 5, "moralize": -15 }
+  },
+  {
+    "id": "school",
+    "short": "學校",
+    "name": "學校",
+    "icon": "🏫",
+    "concern": "教學成效、行政負擔",
+    "redLine": "不增加老師的工作量",
+    "hook": "老師的行政工作已經滿了",
+    "affinity": { "calc": 0, "share_risk": 5, "benefit": 5, "common_value": 15, "endorse": 10, "moralize": -5 }
+  },
+  {
+    "id": "government",
+    "short": "公部門",
+    "name": "公部門",
+    "icon": "🏛️",
+    "concern": "政策指標、能不能複製",
+    "redLine": "要有數據佐證",
+    "hook": "今年要交出可以複製的案例",
+    "affinity": { "calc": 15, "share_risk": 0, "benefit": 0, "common_value": 5, "endorse": 10, "moralize": -10 }
+  }
+]

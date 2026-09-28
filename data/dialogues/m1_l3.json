@@ -1,0 +1,47 @@
+{
+  "levelId": "m1_l3",
+  "nodes": [
+    {
+      "id": "m1_l3_n1",
+      "speaker": "consumer",
+      "line": "聽起來不錯，可是我真的沒時間去分菜。",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "benefit",
+          "text": "你可以選方便價，別人分好你直接領；有空再來換工。",
+          "base": 5,
+          "ledger": [
+            { "role": "consumer", "field": "benefit", "delta": 10 },
+            { "role": "organizer", "field": "cost", "delta": 5 }
+          ],
+          "reaction": "可以自己選，那我願意試試。",
+          "next": "m1_l3_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        },
+        {
+          "id": "B",
+          "strategy": "common_value",
+          "text": "這些是認識的農友種的，孩子吃得安心。",
+          "base": 5,
+          "ledger": [{ "role": "consumer", "field": "benefit", "delta": 5 }],
+          "reaction": "知道是誰種的，確實比較放心。",
+          "next": "m1_l3_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        },
+        {
+          "id": "C",
+          "strategy": "moralize",
+          "text": "支持小農，本來就要多付一點、多花一點時間。",
+          "base": -5,
+          "ledger": [{ "role": "consumer", "field": "cost", "delta": 15 }],
+          "reaction": "我已經很累了，不要再叫我多付出。",
+          "next": "m1_l3_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        }
+      ]
+    },
+    { "id": "m1_l3_n2", "todo": true, "note": "待補：10 月線上工作坊的對話紀錄" },
+    { "id": "m1_l3_end", "end": true }
+  ]
+}

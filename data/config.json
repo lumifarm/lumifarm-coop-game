@@ -1,0 +1,9 @@
+{
+  "trustStart": 40,
+  "passThreshold": 70,
+  "failThreshold": 10,
+  "maxTurns": 4,
+  "eventBurden": 20,
+  "justMinCost": 5,
+  "justMaxBurden": 20
+}

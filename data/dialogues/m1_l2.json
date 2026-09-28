@@ -1,0 +1,47 @@
+{
+  "levelId": "m1_l2",
+  "nodes": [
+    {
+      "id": "m1_l2_n1",
+      "speaker": "venue",
+      "line": "每兩週要借我們的空間分菜？我們沒有多的人手可以幫忙。",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "benefit",
+          "text": "領菜的人可以用點數折抵你們的下午茶。",
+          "base": 5,
+          "ledger": [
+            { "role": "venue", "field": "benefit", "delta": 10 },
+            { "role": "organizer", "field": "cost", "delta": 5 }
+          ],
+          "reaction": "這樣客人會留下來消費，可以考慮。",
+          "next": "m1_l2_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "每次大約帶來 15 位客人，集中在同一個時段。",
+          "base": 5,
+          "ledger": [{ "role": "venue", "field": "benefit", "delta": 5 }],
+          "reaction": "集中在一個時段，我們比較好安排。",
+          "next": "m1_l2_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        },
+        {
+          "id": "C",
+          "strategy": "moralize",
+          "text": "這對古蹟活化很有意義，場地就公益提供吧。",
+          "base": -5,
+          "ledger": [{ "role": "venue", "field": "cost", "delta": 15 }],
+          "reaction": "有意義是一回事，我們也要營業。",
+          "next": "m1_l2_n2",
+          "source": { "from": "開發規格初稿（骨架）", "realism": "想像" }
+        }
+      ]
+    },
+    { "id": "m1_l2_n2", "todo": true, "note": "待補：10 月線上工作坊的對話紀錄" },
+    { "id": "m1_l2_end", "end": true }
+  ]
+}
