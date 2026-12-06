@@ -154,8 +154,8 @@
     const s = document.createElement("script");
     s.defer = true;
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    // r: 1 = 回報到自己網站的 /cdn-cgi/rum，和 Cloudflare 自動加入的設定一樣，否則會被拒收
-    s.dataset.cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN, r: 1, spa: false });
+    // 設定照抄 Cloudflare 自動加入時用的：有 version 才會回報到自己網站的 /cdn-cgi/rum，否則會被拒收
+    s.dataset.cfBeacon = JSON.stringify({ version: "2024.11.0", token: CF_ANALYTICS_TOKEN, r: 1, spa: false });
     document.head.appendChild(s);
   }
 
