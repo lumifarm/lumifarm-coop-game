@@ -154,7 +154,8 @@
     const s = document.createElement("script");
     s.defer = true;
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    s.dataset.cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN, spa: false });
+    // r: 1 = 回報到自己網站的 /cdn-cgi/rum，和 Cloudflare 自動加入的設定一樣，否則會被拒收
+    s.dataset.cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN, r: 1, spa: false });
     document.head.appendChild(s);
   }
 
