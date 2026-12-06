@@ -1,0 +1,237 @@
+{
+  "levelId": "p_comm",
+  "nodes": [
+    {
+      "id": "p_comm_n1",
+      "speaker": "community",
+      "line": [
+        "年輕人，你們是哪個單位的？我們社區常常有人來辦活動，辦完就不見了。",
+        "協會總幹事上下打量你：又是計畫案吧？結案了就走的那種？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "common_value",
+          "text": "我就住在隔壁巷子，菜園在溪邊那塊，我不是做完就走的人。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "溪邊那塊是你在種喔？我常經過。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "里長和社區的媽媽教室都認識我們，她們可以幫我說說話。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "媽媽教室的人也認識你？那還算有在地方走動。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "我們去年辦了六場活動，平均每場 25 人，名單和照片都在這裡。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有紀錄是不錯，但我比較在意你們會不會留下來。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "合辦的活動，協會可以列在成果報告裡。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "成果報告……這倒是我們需要的。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "社區本來就應該支持食農教育啊。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "什麼叫本來就應該？你們又不是社區的人。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "share_risk",
+          "text": "活動我們先自己辦，協會只要掛名；做得好再一起分工。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "先掛名看看？這樣我們沒什麼風險。",
+          "next": "p_comm_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_comm_n2",
+      "speaker": "community",
+      "line": [
+        "你想要社區怎麼幫你？我們這裡都是志工，大家也都有自己的事。",
+        "要志工幫忙可以，但你要讓他們覺得這是自己的事。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "志工排班由協會決定，我們出材料費，活動收入的一部分回饋社區基金。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有回饋社區基金，大家會比較願意。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "common_value",
+          "text": "我想讓社區的孩子知道菜是怎麼長出來的，這也是你們在做的事。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "講到孩子，大家就比較有感了。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "每場只要兩位志工、兩個小時，其他我們來。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "兩個人兩小時，這個排得出來。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "參加的志工都送一袋當季蔬菜。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "送菜喔？阿姨們會很開心。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "志工精神就是不求回報嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "不求回報，不代表可以一直要。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "endorse",
+          "text": "光農的會員也會一起來當志工，不會只靠社區的人。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "你們也出人，那才叫合作。",
+          "next": "p_comm_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_comm_end",
+      "end": true
+    }
+  ]
+}

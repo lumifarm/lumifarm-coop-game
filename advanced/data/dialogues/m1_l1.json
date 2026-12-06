@@ -1,0 +1,489 @@
+{
+  "levelId": "m1_l1",
+  "nodes": [
+    {
+      "id": "m1_l1_n1",
+      "speaker": "farmer",
+      "line": "你說要辦活動，需要 15 份菜？我們的菜都是跟團膳簽約的，多出來的訂單，成本我不知道怎麼算。",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "moralize",
+          "text": "這是為了推動友善農業，大家一起支持在地嘛。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "理念我懂，可是我要養家。",
+          "next": "m1_l1_n2a",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "15 份量不大，價格你開，不會低於你的契作價。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "價格我開？這樣至少不會虧。",
+          "next": "m1_l1_n2b",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "這次只要你現有的菜，規格外的也可以，不用為這次多種。",
+          "base": 10,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "規格外的可以喔，那些本來團膳也不要。",
+          "next": "m1_l1_n2b",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "我們會在 IG 和講座介紹你的農場。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "曝光是不錯，但我還是要先算得過來。",
+          "next": "m1_l1_n2a",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "common_value",
+          "text": "我小時候也是吃阿公種的菜長大的，想讓更多人吃到這種菜。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "講感情是不錯，但成本還是要算。",
+          "next": "m1_l1_n2a",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "endorse",
+          "text": "壢景町也會一起合作，場地和客人都有了。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "壢景町喔？那邊人潮不錯。",
+          "next": "m1_l1_n2a",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l1_n2a",
+      "speaker": "farmer",
+      "line": "如果之後要常態化，數量不穩定，我很難配合。",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "之後改成先預訂、先付款、固定週期，就像小型契作。",
+          "base": 10,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 10
+            }
+          ],
+          "reaction": "先付款、固定週期，那就跟契作差不多了。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "附近的餐廳也會一起合作，他們的客人會來領菜。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有餐廳參與，聽起來比較穩。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "moralize",
+          "text": "大家都要為土地付出一點嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "所以風險還是我扛。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "calc",
+          "text": "先以一季為單位，每兩週固定 15 份，量不夠再慢慢加。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "固定 15 份的話，我排得出來。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "我找通路商一起收購，量就穩了。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 15
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "通路商？那價格還不是他們說了算。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l1_n2b",
+      "speaker": "farmer",
+      "line": "那你們把菜交給消費者之後，誰來洗、誰來分裝？",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "你只要出裸菜，社員一起分裝，換取點數。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "我只要採收就好？這樣省很多工。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "benefit",
+          "text": "我們付你一點包裝費，請你幫忙包好。",
+          "base": 0,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "包裝費多少？我們現在人手已經很緊了。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "分裝時間我們會計時，讓大家看見這段勞動值多少錢。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "讓消費者自己算算看，這個好。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "share_risk",
+          "text": "分裝借據點的空間，社員輪班，你只要把菜送到門口。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "送到門口就好？那我可以。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "洗菜分裝是小事，你多做一點就好了嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "小事？你來洗一次看看。",
+          "next": "m1_l1_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l1_n3",
+      "speaker": "farmer",
+      "line": "那你把我們跟消費者連起來，你賺什麼？",
+      "options": [
+        {
+          "id": "A",
+          "strategy": "moralize",
+          "text": "我不賺錢，做公益而已。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 15
+            }
+          ],
+          "reaction": "那你能撐多久？你撐不下去，我又少一條路。",
+          "next": "m1_l1_end",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "每筆收一點營運費，比例公開，由生產者和消費者一起訂。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "公開透明、大家一起訂，這樣我可以接受。",
+          "next": "m1_l1_end",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "我抽 15% 手續費，你就不用自己找客人。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 20
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 15
+            }
+          ],
+          "reaction": "15%？那跟通路商有什麼不一樣。",
+          "next": "m1_l1_end",
+          "source": {
+            "from": "2026-09 與青農的真實對話",
+            "realism": "親身經歷"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "share_risk",
+          "text": "營運費先由我墊，半年後大家看帳本決定要不要繼續收。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "你先墊喔？那半年後我們再一起看。",
+          "next": "m1_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "光農的帳本是公開的，其他農友可以告訴你我們怎麼分。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有其他農友可以問，那我去打聽看看。",
+          "next": "m1_l1_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l1_end",
+      "end": true
+    }
+  ]
+}

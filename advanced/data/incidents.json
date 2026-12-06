@@ -1,0 +1,59 @@
+[
+  {
+    "id": "inc_typhoon",
+    "title": "颱風過境",
+    "text": "颱風剛過，葉菜價格一夜翻倍，大家都在觀望。",
+    "effect": { "trust": -5, "ledger": [{ "role": "farmer", "field": "cost", "delta": 5 }] }
+  },
+  {
+    "id": "inc_share",
+    "title": "里長幫忙轉發",
+    "text": "里長在社區群組轉發了你們的活動，好幾個人按讚。",
+    "effect": { "trust": 5 }
+  },
+  {
+    "id": "inc_short_hand",
+    "title": "臨時少一個人手",
+    "text": "原本答應幫忙的志工臨時有事，你只好自己頂上。",
+    "effect": { "trust": 0, "ledger": [{ "role": "organizer", "field": "cost", "delta": 5 }] }
+  },
+  {
+    "id": "inc_news",
+    "title": "地方新聞報導",
+    "text": "地方新聞報導了你們的小農市集，對方看起來多了幾分興趣。",
+    "effect": { "trust": 5 }
+  },
+  {
+    "id": "inc_rumor",
+    "title": "流言",
+    "text": "有人在傳：你們其實是在賺中間的價差。",
+    "effect": { "trust": -5 }
+  },
+  {
+    "id": "inc_pest",
+    "title": "蟲害",
+    "text": "這週菜園爆發蟲害，農友整個人心情很差。",
+    "roles": ["farmer"],
+    "effect": { "trust": -5, "ledger": [{ "role": "farmer", "field": "cost", "delta": 5 }] }
+  },
+  {
+    "id": "inc_audit",
+    "title": "上級稽核",
+    "text": "上級剛通知要做行政稽核，對方忙得焦頭爛額。",
+    "roles": ["school", "government"],
+    "effect": { "trust": -5 }
+  },
+  {
+    "id": "inc_old_friend",
+    "title": "老夥伴出現",
+    "text": "以前一起辦過活動的老夥伴剛好經過，幫你說了幾句好話。",
+    "effect": { "trust": 5 }
+  },
+  {
+    "id": "inc_rush_hour",
+    "title": "客人突然湧入",
+    "text": "店裡突然來了一團客人，老闆只能邊忙邊聽你說。",
+    "roles": ["venue"],
+    "effect": { "trust": -5 }
+  }
+]

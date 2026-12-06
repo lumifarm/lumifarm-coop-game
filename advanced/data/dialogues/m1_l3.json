@@ -1,0 +1,349 @@
+{
+  "levelId": "m1_l3",
+  "nodes": [
+    {
+      "id": "m1_l3_n1",
+      "speaker": "consumer",
+      "line": [
+        "聽起來不錯，可是我真的沒時間去分菜。",
+        "我們家兩個大人都要上班，週末還要帶小孩上才藝課，哪有時間去領菜？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "benefit",
+          "text": "你可以選方便價，別人分好你直接領；有空再來換工。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "可以自己選，那我願意試試。",
+          "next": "m1_l3_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "common_value",
+          "text": "這些是認識的農友種的，孩子吃得安心。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "知道是誰種的，確實比較放心。",
+          "next": "m1_l3_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "moralize",
+          "text": "支持小農，本來就要多付一點、多花一點時間。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 15
+            }
+          ],
+          "reaction": "我已經很累了，不要再叫我多付出。",
+          "next": "m1_l3_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "calc",
+          "text": "每兩週一袋，大約 450 元，算下來比超市的有機菜便宜一成。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "便宜一成？這樣我可以接受。",
+          "next": "m1_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "share_risk",
+          "text": "先預付一個月試試，不喜歡隨時可以退。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "可以退的話，我願意試。",
+          "next": "m1_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l3_n2",
+      "speaker": "consumer",
+      "line": [
+        "那價格呢？我聽說小農的菜都很貴。",
+        "一袋多少錢？我們家每個月的伙食費已經很緊了。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "一袋 450 元，裡面有六到八種菜，平均一種不到 70 元。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "這樣算起來其實還好。",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "benefit",
+          "text": "來換工一次可以折 100 元，也可以帶小孩一起來。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "帶小孩來還能折錢，小孩應該會很開心。",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "common_value",
+          "text": "你會知道每一把菜是誰種的，孩子也可以去菜園看。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "讓孩子去菜園看看，這個我喜歡。",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "好的食物本來就不便宜，這是對土地的尊重。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "道理我懂，但我還是要付房貸。",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "share_risk",
+          "text": "價格由社員大會一起訂，你也可以參加討論。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "我也可以參加？那我想知道價格怎麼算的。",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "benefit",
+          "text": "我請農友給新社員降價一成。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "降價當然好！",
+          "next": "m1_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l3_n3",
+      "speaker": "consumer",
+      "line": [
+        "如果我試了一個月覺得太麻煩，可以不要嗎？",
+        "我怕加入之後被綁住，萬一哪天沒辦法了怎麼辦？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "隨時可以暫停，但希望你至少一季預訂一次，讓農友好安排。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "一季一次，這個我做得到。",
+          "next": "m1_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "common_value",
+          "text": "我們不是要你一直付出，是想一起讓孩子吃得安心。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "你這樣說，我比較不會有壓力。",
+          "next": "m1_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "暫停期間點數不會消失，回來還可以用。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "點數不會消失，那很好。",
+          "next": "m1_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "加入了就要有承諾，不然對農友不公平。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "我連自己都快顧不好了。",
+          "next": "m1_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "calc",
+          "text": "過去半年，八成的社員都有續訂，平均每月只花 20 分鐘。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "20 分鐘……好像還可以。",
+          "next": "m1_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l3_end",
+      "end": true
+    }
+  ]
+}

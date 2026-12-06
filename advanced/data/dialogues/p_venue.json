@@ -1,0 +1,218 @@
+{
+  "levelId": "p_venue",
+  "nodes": [
+    {
+      "id": "p_venue_n1",
+      "speaker": "venue",
+      "line": [
+        "你想在我們這裡辦活動？我們是做生意的，不是社區活動中心。",
+        "老闆看著空蕩蕩的座位說：先說好，我們沒有多的人手。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "平日下午你們只有三桌客人，我們辦活動可以帶十幾個人進來。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "十幾個人？如果他們會點飲料的話……",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "benefit",
+          "text": "活動參加者都可以拿到你們店的折價券。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "折價券是我出錢耶，不過能帶客人進來就好。",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "common_value",
+          "text": "你的店開在這裡，應該也希望這條街熱鬧起來吧？",
+          "base": 5,
+          "ledger": [],
+          "reaction": "熱鬧是好啦，但熱鬧不等於有生意。",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "share_risk",
+          "text": "場地佈置和收拾都由我們負責，不用你派人。",
+          "base": 10,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "不用我派人的話，那可以考慮。",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "支持地方活動是店家的社會責任。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "社會責任不會幫我付房租。",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "endorse",
+          "text": "隔壁的咖啡店上個月也借場地給我們，他們說效果不錯。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "隔壁那家也有？那我去問問他。",
+          "next": "p_venue_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_venue_n2",
+      "speaker": "venue",
+      "line": [
+        "如果真的合作，你們要多久來一次？會不會弄得亂七八糟？",
+        "我最怕的是：一開始說好好的，後來變成我們在收爛攤子。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "一個月一次，固定週六下午兩點到四點，不會跟你的尖峰時段重疊。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "時間固定又避開尖峰，這樣我好排班。",
+          "next": "p_venue_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "我們簽一張簡單的約定，寫清楚誰負責清潔，做不到就停辦。",
+          "base": 10,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有白紙黑字，我比較放心。",
+          "next": "p_venue_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "活動當天的茶點都跟你們訂。",
+          "base": 0,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "訂茶點的話，我們當然歡迎。",
+          "next": "p_venue_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "我們都是好人，不會給你添麻煩的啦。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "好人不代表不會添麻煩。",
+          "next": "p_venue_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "我請里長一起來當見證人。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "里長也來喔，那就不好意思拒絕了。",
+          "next": "p_venue_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p_venue_end",
+      "end": true
+    }
+  ]
+}

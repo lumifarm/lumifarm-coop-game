@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ev_farmer_exit",
+    "role": "farmer",
+    "title": "農友考慮退出",
+    "text": "農友說這批菜做下來不划算，下次可能不接了。",
+    "effect": { "nextLevelTrust": -10 }
+  },
+  {
+    "id": "ev_consumer_drop",
+    "role": "consumer",
+    "title": "社員流失",
+    "text": "第二次分裝，只來了 3 個人。",
+    "effect": { "nextLevelTrust": -10 }
+  },
+  {
+    "id": "ev_venue_stop",
+    "role": "venue",
+    "title": "據點喊停",
+    "text": "餐廳說每次分完菜，都要多派人手清潔。",
+    "effect": { "nextLevelTrust": -10 }
+  },
+  {
+    "id": "ev_organizer_burnout",
+    "role": "organizer",
+    "title": "組織者倦怠",
+    "text": "你已經連續三個週末沒休息。",
+    "effect": { "nextLevelTrust": -10 }
+  }
+]

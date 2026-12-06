@@ -1,0 +1,22 @@
+{
+  "trustStart": 40,
+  "passThreshold": 70,
+  "failThreshold": 10,
+  "maxTurns": 4,
+  "eventBurden": 20,
+  "justMinCost": 5,
+  "justMaxBurden": 20,
+
+  "trustJitter": 5,
+  "optionsShown": 4,
+  "goodOptionMin": 10,
+  "incidentChance": 0.25,
+
+  "allyTrust": 60,
+  "allyBonus": 10,
+  "riftTrust": 30,
+  "riftPenalty": -10,
+
+  "captureRoles": ["distributor", "government"],
+  "captureGain": 15
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "m1",
+    "title": "定期共同購買",
+    "subtitle": "每兩週共購分裝",
+    "icon": "🥬",
+    "scene": "images/scenes/both.webp",
+    "goal": "讓農友供應裸菜、據點提供空間、小家庭加入預購，每兩週跑一次",
+    "playerRole": "organizer",
+    "playable": true,
+    "levels": [
+      { "id": "m1_l1", "npc": "farmer", "startNode": "m1_l1_n1" },
+      { "id": "m1_l2", "npc": "venue", "startNode": "m1_l2_n1" },
+      { "id": "m1_l3", "npc": "consumer", "startNode": "m1_l3_n1" }
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "定期辦理食農教育",
+    "subtitle": "學校午餐用在地友善菜",
+    "icon": "🍱",
+    "scene": "images/scenes/school.webp",
+    "goal": "讓學校願意試辦、團膳業者願意調整採購、公部門願意支持，讓孩子吃得到、也學得到",
+    "playerRole": "organizer",
+    "playable": true,
+    "levels": [
+      { "id": "m2_l1", "npc": "school", "startNode": "m2_l1_n1" },
+      { "id": "m2_l2", "npc": "distributor", "startNode": "m2_l2_n1" },
+      { "id": "m2_l3", "npc": "government", "startNode": "m2_l3_n1" }
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "與公部門申請計畫",
+    "subtitle": "四方共同對話平台",
+    "icon": "📑",
+    "scene": "images/scenes/government.webp",
+    "goal": "和地方社群共同提案，讓農友與據點都成為夥伴，通過公部門的計畫審查，建立補助結束後也能自己走下去的四方對話平台",
+    "playerRole": "organizer",
+    "playable": true,
+    "levels": [
+      { "id": "m3_l1", "npc": "community", "startNode": "m3_l1_n1", "hook": "去年有個團隊用社區名義申請計畫，結案後就沒再出現" },
+      { "id": "m3_l2", "npc": "farmer", "startNode": "m3_l2_n1", "hook": "上次被找去當示範農友，拍完照就沒人聯絡了" },
+      { "id": "m3_l3", "npc": "venue", "startNode": "m3_l3_n1", "hook": "常有人來談合作說會帶客人，結果一個都沒來" },
+      { "id": "m3_l4", "npc": "government", "startNode": "m3_l4_n1", "hook": "每年審幾十件計畫，補助一停就停的佔一大半" }
+    ]
+  }
+]

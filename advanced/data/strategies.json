@@ -1,0 +1,8 @@
+[
+  { "id": "calc", "name": "算給他看", "icon": "🧮", "desc": "用成本、價格、時間等數字說明" },
+  { "id": "share_risk", "name": "分擔風險", "icon": "🤝", "desc": "預購、預付、固定週期，讓對方不必獨自承擔不確定" },
+  { "id": "benefit", "name": "給他好處", "icon": "🎁", "desc": "點數、曝光、來客、額外收入" },
+  { "id": "common_value", "name": "找共同價值", "icon": "🌱", "desc": "健康、孩子、土地、在地" },
+  { "id": "endorse", "name": "找第三方背書", "icon": "📣", "desc": "里長、學校、已合作的夥伴" },
+  { "id": "moralize", "name": "只講理念", "icon": "🙏", "desc": "用道德要求對方配合，通常會失分" }
+]

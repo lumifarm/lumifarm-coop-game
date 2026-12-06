@@ -1,0 +1,3 @@
+level_id,node_id,speaker,line,option_id,strategy,option_text,base,ledger,reaction,next,source,realism
+m1_l2,m1_l2_n2,venue,那分完的菜渣和清潔誰負責？,A,share_risk,每次由當天的社員輪值清潔，寫進約定裡。,5,consumer.cost+5;venue.benefit+5,有人輪值的話，我們可以接受。,m1_l2_end,2026-10 線上工作坊第 2 組,聽說
+m1_l2,m1_l2_n2,venue,那分完的菜渣和清潔誰負責？,B,moralize,大家互相體諒一下嘛。,-5,venue.cost+10,體諒是要雙方的。,m1_l2_end,2026-10 線上工作坊第 2 組,想像

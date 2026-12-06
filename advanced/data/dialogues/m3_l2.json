@@ -1,0 +1,376 @@
+{
+  "levelId": "m3_l2",
+  "nodes": [
+    {
+      "id": "m3_l2_n1",
+      "speaker": "farmer",
+      "line": [
+        "你說申請到補助，我能分到多少？",
+        "補助款那麼多，每次到農民手上都只剩一點點。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "補助裡有農友講師費和食材採購費：每場講師費 1500 元，食材照市價收購。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "講師費加食材費，這樣算得過來。",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "預算表攤開給你看，農友的部分怎麼分，由參與的農友一起決定。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "攤開給我看？好，這樣公平。",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "benefit",
+          "text": "你的農場會放進計畫的成果影片，等於免費宣傳。",
+          "base": 0,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "影片是不錯，可是影片不能當飯吃。",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "補助是給社區的，農友不要太計較錢。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "不計較錢？那你們寫計畫的人拿不拿？",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "上次跟我們合作的李大哥，講師費和訂單都有拿到，你可以問他。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "李大哥喔？我去問問。",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "calc",
+          "text": "補助大部分要用在活動，農友這邊可能要先義務幫忙。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "又要義務？每次都是這樣。",
+          "next": "m3_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l2_n2",
+      "speaker": "farmer",
+      "line": [
+        "講白了，計畫要的是示範農友的照片，拍完了我還有用嗎？",
+        "我被找去當過示範農友，拍完照就沒人聯絡了。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "計畫結束後，社群保證三年的固定訂單，寫進合作協議。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "三年訂單寫進協議？那我就放心了。",
+          "next": "m3_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "你成為合作社的社員，有投票權，平台怎麼走你也有一票。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "我也能投票？那我就不是工具人了。",
+          "next": "m3_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "平台每一季都會公開成果和帳本，你的收入也會列在裡面。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "收入也列出來？那就騙不了人。",
+          "next": "m3_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "合作本來就要互相信任，你想太多了。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "被騙過一次的人，不會想太多。",
+          "next": "m3_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "協會和里長都會在合作協議上簽名見證。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有協會作證，比較不怕你們跑掉。",
+          "next": "m3_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l2_n3",
+      "speaker": "farmer",
+      "line": [
+        "那你呢？寫計畫、跑核銷，你自己拿多少？",
+        "說真的，我不相信有人做這些不拿錢。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "計畫裡編一位專案人力的薪水，金額公開，大家都看得到。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有講清楚，我反而比較放心。",
+          "next": "m3_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "moralize",
+          "text": "我不拿錢，這是我的理想。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 15
+            }
+          ],
+          "reaction": "你不拿錢？那你撐不久的。",
+          "next": "m3_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "我的報酬跟平台的成果連動，大家好我才好。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "一起浮動，這樣我們是同一條船。",
+          "next": "m3_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "endorse",
+          "text": "帳本會給協會的會計一起看，你隨時可以查。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "協會的會計也看得到？那就沒問題。",
+          "next": "m3_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "我抽計畫總額的 15% 當管理費，但你不用自己寫計畫。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "cost",
+              "delta": 10
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 15
+            }
+          ],
+          "reaction": "15%？那跟顧問公司有什麼不一樣。",
+          "next": "m3_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m3_l2_end",
+      "end": true
+    }
+  ]
+}

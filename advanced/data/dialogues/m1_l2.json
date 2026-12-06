@@ -1,0 +1,354 @@
+{
+  "levelId": "m1_l2",
+  "nodes": [
+    {
+      "id": "m1_l2_n1",
+      "speaker": "venue",
+      "line": [
+        "每兩週要借我們的空間分菜？我們沒有多的人手可以幫忙。",
+        "分菜？那一箱一箱的菜要放哪？我們廚房已經很擠了。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "benefit",
+          "text": "領菜的人可以用點數折抵你們的下午茶。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "這樣客人會留下來消費，可以考慮。",
+          "next": "m1_l2_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "每次大約帶來 15 位客人，集中在同一個時段。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "集中在一個時段，我們比較好安排。",
+          "next": "m1_l2_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "moralize",
+          "text": "這對古蹟活化很有意義，場地就公益提供吧。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 15
+            }
+          ],
+          "reaction": "有意義是一回事，我們也要營業。",
+          "next": "m1_l2_n2",
+          "source": {
+            "from": "開發規格初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "endorse",
+          "text": "隔壁的咖啡店也借過場地給我們，你可以問問他們的經驗。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "隔壁那家也有？我去問問。",
+          "next": "m1_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "common_value",
+          "text": "這間老房子是很多人的回憶，讓更多人進來看看它。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "老房子是很多人喜歡，但喜歡不代表會消費。",
+          "next": "m1_l2_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l2_n2",
+      "speaker": "venue",
+      "line": [
+        "那分完的菜渣和清潔誰負責？",
+        "菜泥、紙箱、水漬……分完菜之後誰來收？"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "每次由當天的社員輪值清潔，寫進約定裡。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有人輪值的話，我們可以接受。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "規格範例 CSV",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "moralize",
+          "text": "大家互相體諒一下嘛。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "體諒是要雙方的。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "規格範例 CSV",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "calc",
+          "text": "分裝只用你們後院那塊，40 分鐘結束，我們自己帶推車和垃圾袋。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "40 分鐘又不佔店面，這樣可以。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "清潔完大家會在店裡點下午茶，算是謝謝你們。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "consumer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "那我們準備一些點心好了。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "壢景町也是這樣輪值的，你可以跟他們聊聊。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "喔？他們也有做？那我問問看。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "F",
+          "strategy": "share_risk",
+          "text": "菜渣我們帶回菜園做堆肥，一點都不留。",
+          "base": 10,
+          "ledger": [
+            {
+              "role": "farmer",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "帶走做堆肥？這個好。",
+          "next": "m1_l2_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l2_n3",
+      "speaker": "venue",
+      "line": [
+        "如果之後客人抱怨店裡有菜味，或是影響生意，怎麼辦？",
+        "老實說，我怕一般客人看到一堆菜箱會覺得很亂。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "我們先試三次，每次結束後看營業額，如果下降就停。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "有數字看，那我比較放心。",
+          "next": "m1_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "benefit",
+          "text": "我們可以把分裝變成店裡的特色活動，在門口放你們的菜單。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 10
+            },
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "變成特色喔？這個想法不錯。",
+          "next": "m1_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "share_risk",
+          "text": "若影響營業，我們付當天的場地補貼。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "benefit",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "有補貼，我比較不擔心。",
+          "next": "m1_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "為了地方好，一點點不方便應該可以忍一下吧。",
+          "base": -5,
+          "ledger": [
+            {
+              "role": "venue",
+              "field": "cost",
+              "delta": 10
+            }
+          ],
+          "reaction": "一點點？你又不用付房租。",
+          "next": "m1_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "endorse",
+          "text": "我請社區協會發公告，說明這是社區合作的活動。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "community",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有協會背書，客人應該比較能接受。",
+          "next": "m1_l2_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1_l2_end",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prologue",
+  "title": "序章：建立在地社群",
+  "icon": "🌱",
+  "scene": "images/scenes/internal.webp",
+  "goal": "拜訪農場、據點、通路與地方社群，先讓大家願意坐下來一起看帳本",
+  "playerRole": "organizer",
+  "levels": [
+    { "id": "p_farm", "npc": "farmer", "startNode": "p_farm_n1", "soft": true },
+    { "id": "p_venue", "npc": "venue", "startNode": "p_venue_n1", "soft": true },
+    { "id": "p_dist", "npc": "distributor", "startNode": "p_dist_n1", "soft": true },
+    { "id": "p_comm", "npc": "community", "startNode": "p_comm_n1", "soft": true }
+  ]
+}

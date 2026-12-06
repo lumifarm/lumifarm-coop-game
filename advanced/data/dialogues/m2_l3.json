@@ -1,0 +1,318 @@
+{
+  "levelId": "m2_l3",
+  "nodes": [
+    {
+      "id": "m2_l3_n1",
+      "speaker": "government",
+      "line": [
+        "學校午餐用在地菜，這個方向很好。但你們有數據嗎？",
+        "我們科長要的是：可以複製到其他學校的模式。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "試辦一學期，我們記錄了食材里程、剩食率和農友收入，數據都在這份報告裡。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "有數據就好寫報告了。",
+          "next": "m2_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "endorse",
+          "text": "學校、團膳和家長會都簽了合作意向書。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "三方都簽了？這很少見。",
+          "next": "m2_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "common_value",
+          "text": "這是讓孩子從小認識在地農業的機會。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "理念很好，但我需要能寫進報告的東西。",
+          "next": "m2_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "moralize",
+          "text": "政府本來就該支持在地農業吧。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "支持是要有依據的。",
+          "next": "m2_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "benefit",
+          "text": "如果市府支持，所有活動都會掛上市府的名字。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 10
+            }
+          ],
+          "reaction": "掛名……這倒是可以。",
+          "next": "m2_l3_n2",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l3_n2",
+      "speaker": "government",
+      "line": [
+        "如果要補助，你們需要多少？補助結束後還能自己走下去嗎？",
+        "很多計畫補助一停就停了，我們最怕這種。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "calc",
+          "text": "每校每學期約 12 萬，含一位專案人力；第二年起降到一半，第三年由學校和團膳自籌。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有退場機制，這樣我好說服上面。",
+          "next": "m2_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "share_risk",
+          "text": "補助只用在前期的設備和培訓，營運費用由參與的各方分擔。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "school",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "distributor",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "只補前期，這個很合理。",
+          "next": "m2_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "endorse",
+          "text": "農業局的友善耕作計畫已經有類似做法，可以跨局處合作。",
+          "base": 5,
+          "ledger": [],
+          "reaction": "跨局處……有前例的話比較好推。",
+          "next": "m2_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "補助全部交給團膳公司統一執行，行政最簡單。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "distributor",
+              "field": "benefit",
+              "delta": 15
+            },
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "統一執行，確實省事。",
+          "next": "m2_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "錢不是問題，重要的是政府的決心。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "錢就是問題。",
+          "next": "m2_l3_n3",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l3_n3",
+      "speaker": "government",
+      "line": [
+        "最後，這個模式要掛誰的名字？成果算誰的？",
+        "我們需要一個對外說得清楚的主辦單位。"
+      ],
+      "options": [
+        {
+          "id": "A",
+          "strategy": "share_risk",
+          "text": "由學校、團膳、農友和光農共同具名，公部門是推動單位。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "organizer",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "共同具名，各方都有面子。",
+          "next": "m2_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "B",
+          "strategy": "calc",
+          "text": "成果報告我們會寫成可以直接套用到其他學校的操作手冊。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            },
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 10
+            }
+          ],
+          "reaction": "操作手冊！這正是我們要的。",
+          "next": "m2_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "C",
+          "strategy": "endorse",
+          "text": "議員和家長會長都願意出席成果發表。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 5
+            }
+          ],
+          "reaction": "有議員出席，長官會很重視。",
+          "next": "m2_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "D",
+          "strategy": "benefit",
+          "text": "成果全部算市府的，我們不掛名也沒關係。",
+          "base": 5,
+          "ledger": [
+            {
+              "role": "government",
+              "field": "benefit",
+              "delta": 15
+            },
+            {
+              "role": "organizer",
+              "field": "cost",
+              "delta": 5
+            }
+          ],
+          "reaction": "那真是太好了。",
+          "next": "m2_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        },
+        {
+          "id": "E",
+          "strategy": "moralize",
+          "text": "名字不重要，孩子吃得好比較重要。",
+          "base": -5,
+          "ledger": [],
+          "reaction": "名字很重要，不然預算下不來。",
+          "next": "m2_l3_end",
+          "source": {
+            "from": "小光劇本初稿",
+            "realism": "想像"
+          }
+        }
+      ]
+    },
+    {
+      "id": "m2_l3_end",
+      "end": true
+    }
+  ]
+}
