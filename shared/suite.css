@@ -244,3 +244,51 @@ html.host[data-level="basic"] {
   display: flex;
   align-items: center;
 }
+
+/* ---------- 光農網站列（頁尾最下方，官網、活動報名、遊戲三個網站一致） ---------- */
+.lf-network {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  border-top: 1px solid var(--suite-border);
+  text-align: center;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.lf-network-title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--suite-primary-dark);
+}
+
+.lf-network ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+}
+
+.lf-network li + li::before {
+  content: "・";
+  color: var(--suite-ink-soft);
+  opacity: 0.6;
+}
+
+.lf-network a {
+  color: var(--suite-primary);
+  text-decoration: none;
+}
+
+.lf-network a:hover {
+  text-decoration: underline;
+}
+
+.lf-network a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--suite-primary-dark);
+}

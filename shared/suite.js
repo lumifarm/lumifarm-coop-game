@@ -117,10 +117,35 @@
     });
   }
 
+  // ---------- 光農網站列（頁尾最下方） ----------
+  // 官網、活動報名、遊戲三個網站的頁尾都有同一排連結（順序、文字都一樣）。另外兩份在
+  // lumifarm/lumifarm.org 的 layouts/partials/extend-footer.html 與 lumifarm/lumifarm-event-checkin
+  // 的 index.html，改這裡要一起改。遊戲這份把「食農新日常遊戲」標成目前所在的網站。
+  const NETWORK_LINKS = [
+    ["官網", "https://www.lumifarm.org/"],
+    ["活動報名", "https://checkin.lumifarm.org/"],
+    ["食農新日常遊戲", "https://game.lumifarm.org/", true],
+    ["光農電子報", "https://lumifarm.substack.com/"],
+    ["隱私權與個資保護", "https://www.lumifarm.org/privacy/"],
+    ["聯絡我們", "mailto:info@lumifarm.org"],
+  ];
+
+  function buildFooter() {
+    const nav = document.createElement("nav");
+    nav.className = "lf-network";
+    nav.setAttribute("aria-label", "光農合作社群的網站");
+    const items = NETWORK_LINKS.map(
+      ([label, href, current]) => `<li><a href="${href}"${current ? ' aria-current="page"' : ""}>${label}</a></li>`
+    ).join("");
+    nav.innerHTML = `<p class="lf-network-title">🌱 光農合作社群的網站</p><ul>${items}</ul>`;
+    document.body.appendChild(nav);
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeGlossary();
   });
 
   buildBar();
+  buildFooter();
   if (hostMode && level === "basic") bindBasicHostKeys();
 })();
