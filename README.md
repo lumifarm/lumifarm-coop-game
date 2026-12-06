@@ -14,10 +14,11 @@
 
 - `suite.js`／`suite.css`：每一頁最上方的關卡切換列（首頁、初階、進階），主持模式切換，初階的主持模式（字放大、選項標 A–D、鍵盤 A–D 選擇、空白鍵下一步；進階的主持模式寫在自己的程式裡）。每一頁在 `<html data-level="hub|basic|advanced">` 標明自己是哪一頁。
 - `glossary.js`：合作社小百科。初階依遊戲進度解鎖；進階從上方的「📖 小百科」看全部條目。
+- `feedback.js`：意見回饋。經光農的寄信中繼站（Cloudflare Worker，程式在 `lumifarm/lumifarm-event-checkin` 的 `worker/mailer.js`，類型 `game-feedback`）寄到 info@lumifarm.org，要先通過 Cloudflare Turnstile 防機器人驗證。網頁裡沒有任何寄信金鑰。
 
 ## 資料與隱私
 
-不用登入，不收集個人資料。遊戲進度與結局收集只存在玩家瀏覽器的 localStorage：
+不用登入。意見回饋的暱稱與 Email 是選填，送出後直接寄到光農信箱，不存進資料庫。遊戲進度與結局收集只存在玩家瀏覽器的 localStorage：
 
 - 初階：`lumifarm_coop_game_achievements`（結局）、`lumifarm_coop_game_skip_tutorial`
 - 進階：`lumifarm_transition_game_progress`（進度）、`lumifarm_transition_game_endings`（結局）

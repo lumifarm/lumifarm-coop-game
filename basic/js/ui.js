@@ -279,11 +279,12 @@
         <label class="feedback-label" for="feedback-email">如果您想收到回覆說明，請留 Email</label>
         <input type="email" id="feedback-email" placeholder="（選填）" />
       </div>
+      <div id="feedback-turnstile" class="feedback-turnstile"></div>
       <div class="feedback-actions">
         <button class="btn btn--primary" data-action="feedback-submit">送出回饋</button>
       </div>
       <p id="feedback-status" class="feedback-status" role="status"></p>
-      <p class="feedback-note">送出後會直接寄到我們的信箱，不會用於其他用途，也不會公開顯示。</p>`;
+      <p class="feedback-note">送出後會直接寄到光農的信箱，只用來改進遊戲和回覆你，不會存進資料庫，也不會公開顯示。詳見<a href="https://www.lumifarm.org/privacy/" target="_blank" rel="noopener">隱私權與個資保護</a>。</p>`;
   }
 
   function feedbackSuccessHTML() {

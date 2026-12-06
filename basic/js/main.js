@@ -1,8 +1,5 @@
 // 遊戲流程控制與事件綁定
 (function () {
-  const EMAILJS_PUBLIC_KEY = "BcWO0rGunj8MWbrKk";
-  const EMAILJS_SERVICE_ID = "service_tyvivco";
-  const EMAILJS_TEMPLATE_ID = "template_gydmpku";
   const TUTORIAL_SKIP_KEY = "lumifarm_coop_game_skip_tutorial";
   const ACHIEVEMENTS_KEY = "lumifarm_coop_game_achievements";
 
@@ -35,6 +32,7 @@
   // 只交由下方唯一的委派 click listener 處理，避免同一次點擊被重複綁定的 listener 各自觸發一次。
   let pendingContinue = null;
   let feedbackRating = null;
+  let feedbackBot = null; // 回饋表單的防機器人驗證框
 
   function renderMetrics(deltas) {
     metricsBar.innerHTML = window.UI.metricsBarHTML(state, deltas);
@@ -208,10 +206,23 @@
     feedbackRating = null;
     feedbackBody.innerHTML = window.UI.feedbackFormHTML();
     feedbackOverlay.hidden = false;
+    if (feedbackBot) feedbackBot.remove();
+    const botEl = document.getElementById("feedback-turnstile");
+    feedbackBot = window.LumifarmFeedback.mountBotCheck(botEl, {
+      onLoadError: () => {
+        botEl.hidden = true;
+        const statusEl = document.getElementById("feedback-status");
+        if (statusEl) {
+          statusEl.textContent = `防機器人驗證載入失敗（可能被擋廣告外掛擋住或網路不穩），回饋暫時送不出去。也可以直接寫信到 ${window.LumifarmFeedback.CONTACT_EMAIL}。`;
+        }
+      },
+    });
   }
 
   function closeFeedback() {
     feedbackOverlay.hidden = true;
+    if (feedbackBot) feedbackBot.remove();
+    feedbackBot = null;
   }
 
   function submitFeedback() {
@@ -233,31 +244,43 @@
     const nickname = (nicknameEl && nicknameEl.value.trim()) || "（未填寫）";
     const email = (emailEl && emailEl.value.trim()) || "（未填寫）";
 
-    if (typeof emailjs === "undefined") {
-      if (statusEl) statusEl.textContent = "送出功能暫時無法使用，請稍後再試一次。";
+    const turnstileToken = feedbackBot ? feedbackBot.getToken() : "";
+    if (!turnstileToken) {
+      if (statusEl) statusEl.textContent = "請先完成上方的「確認您是人類」驗證，再送出回饋。";
       return;
     }
 
     if (submitBtn) submitBtn.disabled = true;
     if (statusEl) statusEl.textContent = "傳送中...";
 
-    emailjs
-      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        rating: ratingText,
-        favorite,
-        confused,
-        confusedDetail,
-        onechange,
-        nickname,
-        email,
-      })
-      .then(() => {
+    window.LumifarmFeedback.send({
+      subject: `初階｜${nickname}`,
+      replyTo: emailEl ? emailEl.value.trim() : "",
+      lines: [
+        "遊戲：食農新日常・初階「從產地到餐桌」",
+        `好玩程度：${ratingText}`,
+        `最有趣的部分：${favorite}`,
+        `看不懂的地方：${confused}`,
+        `具體說明：${confusedDetail}`,
+        `如果只能改一件事：${onechange}`,
+        `暱稱：${nickname}`,
+        `Email：${email}`,
+        `送出時間：${new Date().toLocaleString("zh-TW")}`,
+      ],
+      turnstileToken,
+    }).then((result) => {
+      if (result.ok) {
+        if (feedbackBot) feedbackBot.remove();
+        feedbackBot = null;
         feedbackBody.innerHTML = window.UI.feedbackSuccessHTML();
-      })
-      .catch(() => {
-        if (submitBtn) submitBtn.disabled = false;
-        if (statusEl) statusEl.textContent = "送出失敗，請確認網路連線後再按一次「送出回饋」（你剛剛填寫的內容都還在）。";
-      });
+        return;
+      }
+      if (feedbackBot) feedbackBot.reset(); // 驗證碼只能用一次，失敗後要重新驗證
+      if (submitBtn) submitBtn.disabled = false;
+      if (statusEl) {
+        statusEl.textContent = `送出失敗（${result.reason}）。你填寫的內容都還在，可以再按一次「送出回饋」，或直接寫信到 ${window.LumifarmFeedback.CONTACT_EMAIL}。`;
+      }
+    });
   }
 
   stage.addEventListener("click", (e) => {
@@ -358,9 +381,6 @@
     }
   });
 
-  if (typeof emailjs !== "undefined") {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-  }
 
   render();
   if (!readSkipTutorial()) {
