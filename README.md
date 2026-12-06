@@ -42,4 +42,8 @@ npm test       # 進階的規則測試
 
 ## 部署
 
-推到 `main` 由 GitHub Pages 自動上線，自訂網域寫在 `CNAME`。
+推到 `main` 由 Cloudflare Pages（專案 `lumifarm-coop-game`，不需建置）自動上線，約 1 分鐘，網域 `game.lumifarm.org` 在 Cloudflare 後台設定。
+
+- `_headers`：回應標頭（HSTS、只允許自己和官網嵌入等）。同一個標頭不要在兩條規則重複設定，Cloudflare 會用逗號合併成無效值。
+- `404.html`：網址打錯時顯示，沒有這個檔 Cloudflare 會把所有網址都回傳首頁。
+- 流量統計：Cloudflare 對整個 lumifarm.org 網域自動加入 Web Analytics；`shared/suite.js` 的 `loadAnalytics()` 只在沒被自動加入時才補上。

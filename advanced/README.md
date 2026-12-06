@@ -52,7 +52,7 @@ npm test                  # 單元測試（信任度、事件卡、結局判定�
 npm run import-dialogues  # 把 content/*.csv 匯入成 data/dialogues/*.json
 ```
 
-遊戲會從 `data/` 讀 JSON，所以要透過網頁伺服器開啟（GitHub Pages 或 `npm start`），直接雙擊 index.html 會讀不到資料。
+遊戲會從 `data/` 讀 JSON，所以要透過網頁伺服器開啟（正式站或 `npm start`），直接雙擊 index.html 會讀不到資料。
 
 ## 專案結構
 
@@ -99,7 +99,7 @@ test/                      單元測試
 2. `ledger` 用分號分隔多筆，格式 `角色.欄位±數值`，例如 `consumer.cost+5;venue.benefit+5`。
 3. 下載成 CSV 放到 `content/`，執行 `npm run import-dialogues`（先加 `-- --dry-run` 可以只檢查不寫檔）。
 4. 報告會列出每個關卡新增、修改幾個節點；有錯誤時會標出 CSV 列號，而且不會寫入任何檔案。
-5. 本機試玩新節點，確認數值合理後 commit、push，GitHub Pages 會自動更新。
+5. 本機試玩新節點，確認數值合理後 commit、push，Cloudflare Pages 會自動更新。
 
 匯入腳本會檢查：策略與帳本角色都存在、`next` 都指向存在的節點、每個關卡都有從開場走得到的結束節點、同一節點的台詞是否一致。
 
