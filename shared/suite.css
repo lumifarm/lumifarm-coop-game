@@ -1,0 +1,246 @@
+/* 食農新日常：初階、進階共用的上方切換列、小百科視窗、初階主持模式。
+   顏色和兩個遊戲一樣，這裡再寫一次，讓首頁不用載入遊戲的樣式也能用。 */
+:root {
+  --suite-bg: #f5f1e8;
+  --suite-surface: #fffdf8;
+  --suite-ink: #2f2a20;
+  --suite-ink-soft: #5b5344;
+  --suite-primary: #3f7d4f;
+  --suite-primary-dark: #2c5a38;
+  --suite-accent: #c97b3d;
+  --suite-border: #e2d9c4;
+}
+
+.suite-bar {
+  background: var(--suite-primary-dark);
+  color: #fff;
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.suite-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.host .suite-inner {
+  max-width: 1600px;
+}
+
+.suite-home {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.suite-tabs {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.suite-tab {
+  color: #e7f0e9;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.suite-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.suite-tab.is-current {
+  background: var(--suite-surface);
+  color: var(--suite-primary-dark);
+  border-color: var(--suite-surface);
+  font-weight: 700;
+}
+
+.suite-tab-badge {
+  font-size: 0.75em;
+  font-weight: 700;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--suite-accent);
+  color: #fff;
+}
+
+.suite-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.suite-btn {
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.suite-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 520px) {
+  .suite-home {
+    width: 100%;
+  }
+  /* 主持模式是投影用的，手機上不需要，省下一行空間（網址加 ?mode=host 仍然可用） */
+  .suite-btn--host {
+    display: none;
+  }
+}
+
+/* ---------- 小百科視窗 ---------- */
+.suite-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 42, 32, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.suite-overlay[hidden] {
+  display: none;
+}
+
+.suite-modal {
+  background: var(--suite-surface);
+  color: var(--suite-ink);
+  border-radius: 14px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 80vh;
+  max-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.host .suite-modal {
+  max-width: 900px;
+}
+
+.suite-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--suite-border);
+}
+
+.suite-modal-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--suite-primary-dark);
+}
+
+.suite-close {
+  font: inherit;
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--suite-ink-soft);
+}
+
+.suite-modal-body {
+  padding: 8px 20px 16px;
+  overflow-y: auto;
+}
+
+.suite-note {
+  color: var(--suite-ink-soft);
+  font-size: 0.85rem;
+}
+
+.suite-entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--suite-border);
+}
+
+.suite-entry:last-child {
+  border-bottom: none;
+}
+
+.suite-entry h4 {
+  margin: 0 0 6px;
+  color: var(--suite-primary-dark);
+}
+
+.suite-entry p {
+  margin: 0;
+  color: var(--suite-ink-soft);
+  font-size: 0.92rem;
+}
+
+.suite-entry .suite-entry-source {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  opacity: 0.75;
+}
+
+/* ---------- 初階的主持模式（投影用） ---------- */
+html.host[data-level="basic"] {
+  font-size: 140%;
+}
+
+[data-level="basic"].host .app {
+  max-width: 1200px;
+}
+
+[data-level="basic"].host .options {
+  counter-reset: opt;
+}
+
+[data-level="basic"].host .btn--option::before {
+  counter-increment: opt;
+  content: counter(opt, upper-alpha);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--suite-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9em;
+  flex-shrink: 0;
+}
+
+[data-level="basic"].host [data-action="continue"]::after {
+  content: "空白鍵";
+  margin-left: 10px;
+  font-size: 0.7em;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  opacity: 0.8;
+}
+
+[data-level="basic"].host .btn--option {
+  display: flex;
+  align-items: center;
+}

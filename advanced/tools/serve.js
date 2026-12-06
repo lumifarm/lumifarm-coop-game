@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // 本機預覽用的極簡靜態伺服器（不需要安裝任何套件）：npm start
+// 服務整個網站（首頁、basic/、advanced/、shared/），因為兩關共用 shared/ 裡的檔案
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "..");
+const root = path.resolve(__dirname, "..", "..");
 const port = Number(process.env.PORT) || 8080;
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -35,4 +36,4 @@ http
       res.end(body);
     });
   })
-  .listen(port, () => console.log(`轉型之路：http://localhost:${port}/　主持模式：http://localhost:${port}/?mode=host`));
+  .listen(port, () => console.log(`首頁：http://localhost:${port}/　初階：http://localhost:${port}/basic/　進階：http://localhost:${port}/advanced/`));

@@ -57,7 +57,7 @@
     return `
       <section class="card card--home">
         ${sceneImageHTML(t.homeScene)}
-        <div class="route-badge">路線二</div>
+        <div class="route-badge">進階</div>
         <h2>${escapeHtml(t.title)}</h2>
         <p class="tagline">${escapeHtml(t.tagline)}</p>
         <div class="story">${story}</div>

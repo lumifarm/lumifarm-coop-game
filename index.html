@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-Hant" data-level="hub">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>食農新日常｜光農合作社群的合作社教育遊戲</title>
+    <meta name="description" content="光農合作社群製作的免費線上遊戲，分初階「從產地到餐桌」與進階「轉型之路」，不用登入，課堂與工作坊可用主持模式投影帶玩。" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='84'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="shared/suite.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--suite-bg);
+        color: var(--suite-ink);
+        font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+        line-height: 1.7;
+      }
+      .hub {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      .hub-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+      .hub-head svg {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+      }
+      .hub-head h1 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: var(--suite-primary-dark);
+        line-height: 1.3;
+      }
+      .hub-head p {
+        margin: 0;
+        color: var(--suite-ink-soft);
+      }
+      .hub-tip {
+        background: #eaf3ec;
+        border-left: 4px solid var(--suite-primary);
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 18px 0 22px;
+        font-size: 0.95rem;
+      }
+      .levels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      @media (max-width: 680px) {
+        .levels {
+          grid-template-columns: 1fr;
+        }
+      }
+      .level {
+        background: var(--suite-surface);
+        border: 1px solid var(--suite-border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .level img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        display: block;
+        background: var(--suite-border);
+      }
+      .level-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+      .level-badge {
+        align-self: flex-start;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--suite-primary);
+        color: #fff;
+      }
+      .level--advanced .level-badge {
+        background: var(--suite-accent);
+      }
+      .level h2 {
+        margin: 0;
+        font-size: 1.35rem;
+        color: var(--suite-primary-dark);
+      }
+      .level p {
+        margin: 0;
+      }
+      .level-meta {
+        font-size: 0.85rem;
+        color: var(--suite-ink-soft);
+      }
+      .level-actions {
+        margin-top: auto;
+        padding-top: 8px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid var(--suite-border);
+        color: var(--suite-ink);
+        background: var(--suite-surface);
+      }
+      .btn:hover {
+        border-color: var(--suite-primary);
+      }
+      .btn--primary {
+        background: var(--suite-primary);
+        border-color: var(--suite-primary);
+        color: #fff;
+      }
+      .btn--primary:hover {
+        background: var(--suite-primary-dark);
+      }
+      .section {
+        background: var(--suite-surface);
+        border: 1px solid var(--suite-border);
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-top: 22px;
+      }
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        color: var(--suite-primary-dark);
+      }
+      .section p {
+        margin: 0 0 6px;
+      }
+      .coll-group h3 {
+        font-size: 1rem;
+        margin: 14px 0 6px;
+      }
+      .coll-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .coll-list li {
+        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px dashed var(--suite-border);
+        color: var(--suite-ink-soft);
+      }
+      .coll-list li.got {
+        border-style: solid;
+        border-color: var(--suite-primary);
+        background: #eaf3ec;
+        color: var(--suite-ink);
+      }
+      .muted {
+        color: var(--suite-ink-soft);
+        font-size: 0.85rem;
+      }
+      .hub-foot {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--suite-ink-soft);
+      }
+      .hub-foot a {
+        color: var(--suite-primary-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="hub">
+      <header class="hub-head">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#fffdf8" stroke="#3f7d4f" stroke-width="2.5" />
+          <g stroke="#c97b3d" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M32 46 L32 16" />
+            <path d="M32 20 C 26 18, 24 22, 26 26" />
+            <path d="M32 20 C 38 18, 40 22, 38 26" />
+            <path d="M32 27 C 26 25, 24 29, 26 33" />
+            <path d="M32 27 C 38 25, 40 29, 38 33" />
+            <path d="M32 34 C 26 32, 24 36, 26 40" />
+            <path d="M32 34 C 38 32, 40 36, 38 40" />
+          </g>
+          <path d="M18 46 Q 32 56 46 46" stroke="#3f7d4f" stroke-width="2.6" fill="none" stroke-linecap="round" />
+        </svg>
+        <div>
+          <h1>食農新日常</h1>
+          <p>用遊戲走一趟合作社的路：從產地到餐桌，再到一場公平的轉型。</p>
+        </div>
+      </header>
+
+      <p class="hub-tip">🌱 第一次玩？建議先玩<strong>初階</strong>，認識合作社怎麼運作，再挑戰<strong>進階</strong>。兩關都可以直接玩，不用登入。</p>
+
+      <div class="levels">
+        <article class="level level--basic">
+          <img src="basic/public/scenes/both.webp" alt="" loading="lazy" />
+          <div class="level-body">
+            <span class="level-badge">初階・建議先玩</span>
+            <h2>🌾 從產地到餐桌</h2>
+            <p>扮演合作社發起人，走過結識夥伴到共同信貸的四個階段，在信任、民主、財務之間做選擇。</p>
+            <p class="level-meta">10 種結局・邊玩邊解鎖合作社小百科</p>
+            <div class="level-actions">
+              <a class="btn btn--primary" href="basic/">開始初階</a>
+              <a class="btn" href="basic/?mode=host">📺 主持模式</a>
+            </div>
+          </div>
+        </article>
+        <article class="level level--advanced">
+          <img src="advanced/images/scenes/community.webp" alt="" loading="lazy" />
+          <div class="level-body">
+            <span class="level-badge">進階</span>
+            <h2>🤝 轉型之路</h2>
+            <p>說服農友、據點、學校與公部門，用轉型帳本看看：談成了，就公平了嗎？</p>
+            <p class="level-meta">3 條路線・5 種結局</p>
+            <div class="level-actions">
+              <a class="btn btn--primary" href="advanced/">挑戰進階</a>
+              <a class="btn" href="advanced/?mode=host">📺 主持模式</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="section" id="collection">
+        <h2>🏆 我的結局收集</h2>
+        <div id="collection-body"><p class="muted">讀取中…</p></div>
+      </section>
+
+      <section class="section">
+        <h2>📺 在課堂或工作坊帶大家一起玩</h2>
+        <p>按「主持模式」後投影到大螢幕：字會放大，選項前面會標上 A、B、C、D。可以讓大家討論、舉手表決，再用鍵盤 A–D 選擇，空白鍵進入下一步。</p>
+      </section>
+
+      <footer class="hub-foot">
+        <p>由 <a href="https://www.lumifarm.org/" target="_blank" rel="noopener">光農合作社群</a> 製作・遊戲進度與結局收集只存在你這台裝置的瀏覽器，不會傳到任何地方。</p>
+        <p><a href="https://www.lumifarm.org/privacy/" target="_blank" rel="noopener">隱私權與個資保護</a></p>
+      </footer>
+    </main>
+
+    <script src="shared/suite.js"></script>
+    <script src="basic/js/state.js"></script>
+    <script>
+      // 結局收集：讀兩個遊戲各自存在這台瀏覽器的紀錄（不含任何個人資料）
+      (function () {
+        const body = document.getElementById("collection-body");
+
+        function readList(key) {
+          try {
+            const list = JSON.parse(localStorage.getItem(key));
+            return Array.isArray(list) ? list : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        }
+
+        function groupHTML(label, endings, got, idKey) {
+          const count = endings.filter((e) => got.includes(e[idKey])).length;
+          const items = endings
+            .map((e) => {
+              const has = got.includes(e[idKey]);
+              const title = String(e.title || "").replace(/^結局：/, "");
+              return `<li class="${has ? "got" : ""}">${has ? `${e.icon} ${escapeHtml(title)}` : "？ 尚未解鎖"}</li>`;
+            })
+            .join("");
+          return `<div class="coll-group"><h3>${label}：${count} / ${endings.length}</h3><ul class="coll-list">${items}</ul></div>`;
+        }
+
+        const basicGot = readList("lumifarm_coop_game_achievements");
+        const advancedGot = readList("lumifarm_transition_game_endings");
+        const basicEndings = window.GameEngine ? window.GameEngine.getAllEndings() : [];
+
+        fetch("advanced/data/endings.json", { cache: "no-cache" })
+          .then((res) => (res.ok ? res.json() : []))
+          .catch(() => [])
+          .then((advancedEndings) => {
+            const none = !basicGot.length && !advancedGot.length;
+            body.innerHTML =
+              (none ? `<p class="muted">還沒有收集到結局。玩完一局，結局就會出現在這裡。</p>` : "") +
+              groupHTML("初階・從產地到餐桌", basicEndings, basicGot, "type") +
+              groupHTML("進階・轉型之路", advancedEndings, advancedGot, "id");
+          });
+      })();
+    </script>
+  </body>
+</html>

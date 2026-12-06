@@ -1,10 +1,10 @@
-# 食農新日常 2.0｜轉型之路
+# 食農新日常・進階｜轉型之路
 
 「食農新日常」的第二條遊戲路線。玩家透過分支對話，說服農食產業鏈上的利害關係人；每一關看「信任度」決定勝負，整局由「帳本」判定這場轉型是否公平。
 
 > 農食轉型不能只要求農民改變：三關都說服成功，而且每個角色都有調整、也都有得到，才算公正轉型。
 
-完整規格見 [docs/SPEC.md](docs/SPEC.md)。路線一在 [game.lumifarm.org](https://game.lumifarm.org/)（另一個 repo：`lumifarm/lumifarm-coop-game`）。
+完整規格見 [docs/SPEC.md](docs/SPEC.md)。網址 https://game.lumifarm.org/advanced/ 。初階「從產地到餐桌」在同一個 repo 的 [basic/](../basic/)；上方的關卡切換列與合作社小百科放在 [shared/](../shared/)。
 
 ## 遊戲內容
 
@@ -47,7 +47,7 @@
 需要 Node.js 22 以上，沒有任何相依套件，不用 `npm install`。
 
 ```bash
-npm start                 # 本機預覽 http://localhost:8080/
+npm start                 # 本機預覽整個網站 http://localhost:8080/advanced/
 npm test                  # 單元測試（信任度、事件卡、結局判定、CSV 匯入）
 npm run import-dialogues  # 把 content/*.csv 匯入成 data/dialogues/*.json
 ```
@@ -58,7 +58,7 @@ npm run import-dialogues  # 把 content/*.csv 匯入成 data/dialogues/*.json
 
 ```
 index.html                 進入點
-css/style.css              樣式（配色與字型沿用路線一）
+css/style.css              樣式（配色與字型沿用初階）
 js/engine.js               遊戲引擎：信任度、帳本、事件卡、結局判定（瀏覽器與 Node 共用）
 js/data.js                 從 data/ 讀取內容
 js/ui.js                   畫面渲染
@@ -87,7 +87,7 @@ test/                      單元測試
 - **數值**（門檻、開局信任度、事件觸發值）：改 `data/config.json`。
 - **好感值**：改 `data/stakeholders.json` 的 `affinity`。信任度變化不存在對話資料裡，而是由引擎即時計算「選項基礎值 ＋ 對象好感值」，所以改好感值不用動每個選項。
 - **對話**：改 `content/01_小光劇本初稿.csv` 後執行 `npm run import-dialogues`。不要直接改 `data/dialogues/*.json`，下次匯入會被 CSV 蓋掉（有測試會檢查兩邊是否同步）。
-- **場景插圖**：放在 `images/`，路徑寫在資料檔裡：對象的通用場景圖是 `stakeholders.json` 的 `scene`（同一個對象的每一關都自動帶入）；想幫某一關換專屬插圖，就在 `missions.json` 或 `prologue.json` 的那一關加上 `scene`。路線封面是 `missions.json` 的 `scene`，結局圖是 `endings.json` 的 `image`，首頁圖是 `texts.json` 的 `homeScene`。圖片統一用 16:9 橫幅 webp；讀不到的圖會自動隱藏，不影響遊戲。其中 `self`、`producer`、`consumer`、`internal`、`both` 五張沿用自路線一。
+- **場景插圖**：放在 `images/`，路徑寫在資料檔裡：對象的通用場景圖是 `stakeholders.json` 的 `scene`（同一個對象的每一關都自動帶入）；想幫某一關換專屬插圖，就在 `missions.json` 或 `prologue.json` 的那一關加上 `scene`。路線封面是 `missions.json` 的 `scene`，結局圖是 `endings.json` 的 `image`，首頁圖是 `texts.json` 的 `homeScene`。圖片統一用 16:9 橫幅 webp；讀不到的圖會自動隱藏，不影響遊戲。其中 `self`、`producer`、`consumer`、`internal`、`both` 五張沿用自初階。
 - **台詞多版本**：`line` 和 `reaction` 欄位用 `||` 分隔，例如 `你找我有什麼事？||又是來談合作的？`，遊戲會隨機挑一個。
 - **隨機幅度**：`config.json` 的 `trustJitter`（臨場反應 ±）、`optionsShown`（每次顯示幾句）、`goodOptionMin`（好選項的門檻）、`incidentChance`（每回合突發狀況機率）。
 - **待補節點**：`{ "id": "m1_l2_n2", "todo": true }` 代表還沒有內容，引擎走到這裡會直接結束關卡。CSV 匯入同 id 的節點後就會取代它。
@@ -119,4 +119,4 @@ test/                      單元測試
 | 同時注意帳本、讓每個人都有付出也有得到 | 約五到八成能達到「公正轉型」 |
 
 這正是遊戲想傳達的：談成和公平是兩件事。
-- 部署為獨立 repo，尚未接到 game.lumifarm.org 首頁。
+- 已併入 game.lumifarm.org（`lumifarm/lumifarm-coop-game` 的 advanced/），舊網址 lumifarm.github.io/lumifarm-transition-game 會自動轉到這裡。

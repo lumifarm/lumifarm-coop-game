@@ -1,29 +1,37 @@
-# 食農新日常：從產地到餐桌的農業經濟民主之路
+# 食農新日常（game.lumifarm.org）
 
-一個給完全不了解合作社的人玩的線上小遊戲。透過扮演生產者＋消費者合作社的發起人，在「結識夥伴 → 共同採購 → 共同銷售 → 共同信貸整合」四個階段中做抉擇，體會合作社如何經營、民主治理怎麼落實、又通常怎麼失敗。
+光農合作社群製作的合作社教育遊戲，分成兩關，放在同一個網站：
 
-內容改編自兩份文獻：簡報《從產地到餐桌：如何經濟民主》與論文《合作的艱難：勞動合作社的比較利益－以勞動者觀點出發》（皆為洪敬舒），所有情境與案例皆為改寫詮釋，非逐字引用。詳見 [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)。
+| 關卡 | 網址 | 資料夾 | 說明 |
+|---|---|---|---|
+| 首頁 | https://game.lumifarm.org/ | `index.html` | 兩關的入口、結局收集、主持模式說明 |
+| 初階：從產地到餐桌 | https://game.lumifarm.org/basic/ | [basic/](basic/) | 扮演合作社發起人，走過四個階段。說明見 [basic/README.md](basic/README.md) |
+| 進階：轉型之路 | https://game.lumifarm.org/advanced/ | [advanced/](advanced/) | 說服產業鏈上的各方，用轉型帳本判定公不公平。說明見 [advanced/README.md](advanced/README.md) |
 
-這是「路線一」。**路線二「轉型之路」**是另一個獨立的 repo（[lumifarm/lumifarm-transition-game](https://github.com/lumifarm/lumifarm-transition-game)），網址 https://lumifarm.github.io/lumifarm-transition-game/ 。本遊戲的頂部按鈕、開局第一個畫面的路線選擇，以及結局畫面都有連到路線二；網址寫在 `index.html` 與 `js/ui.js` 的 `ROUTE2_URL`。
+進階不上鎖，首頁和初階只「建議」先玩初階。
 
-## 怎麼玩
+## 共用的部分（[shared/](shared/)）
 
-不需要安裝任何工具，是純前端的靜態網頁：
+- `suite.js`／`suite.css`：每一頁最上方的關卡切換列（首頁、初階、進階），主持模式切換，初階的主持模式（字放大、選項標 A–D、鍵盤 A–D 選擇、空白鍵下一步；進階的主持模式寫在自己的程式裡）。每一頁在 `<html data-level="hub|basic|advanced">` 標明自己是哪一頁。
+- `glossary.js`：合作社小百科。初階依遊戲進度解鎖；進階從上方的「📖 小百科」看全部條目。
 
-- 直接雙擊 [index.html](index.html) 用瀏覽器開啟即可遊玩。
-- 或用任何靜態伺服器（例如 GitHub Pages）部署後開啟。
+## 資料與隱私
 
-## 專案結構
+不用登入，不收集個人資料。遊戲進度與結局收集只存在玩家瀏覽器的 localStorage：
+
+- 初階：`lumifarm_coop_game_achievements`（結局）、`lumifarm_coop_game_skip_tutorial`
+- 進階：`lumifarm_transition_game_progress`（進度）、`lumifarm_transition_game_endings`（結局）
+
+首頁的結局收集直接讀這幾個值。兩關在同一個網址底下，所以讀得到彼此的紀錄。
+
+## 本機預覽與測試
 
 ```
-index.html         進入點
-css/style.css       樣式
-js/content.js       四階段的事件與抉擇內容
-js/glossary.js      合作社小百科條目
-js/state.js         指標運算、失敗與結局判定
-js/ui.js            畫面渲染
-js/main.js          遊戲流程控制
-docs/GAME_DESIGN.md 完整設計文件
+cd advanced
+npm start      # http://localhost:8080/ （服務整個網站）
+npm test       # 進階的規則測試
 ```
 
-沒有建置流程、沒有相依套件，`js/` 內的檔案以一般 `<script>` 標籤依序載入。
+## 部署
+
+推到 `main` 由 GitHub Pages 自動上線，自訂網域寫在 `CNAME`。

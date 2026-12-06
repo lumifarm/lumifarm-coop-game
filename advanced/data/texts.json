@@ -27,6 +27,6 @@
     "有沒有誰從頭到尾都不用改變？",
     "如果重來，你會改哪一句話？"
   ],
-  "route1Url": "https://game.lumifarm.org/",
-  "route1Label": "路線一：從產地到餐桌"
+  "route1Url": "../basic/",
+  "route1Label": "還沒玩過初階？先玩「從產地到餐桌」"
 }
