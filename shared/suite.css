@@ -292,3 +292,25 @@ html.host[data-level="basic"] {
   font-weight: 700;
   color: var(--suite-primary-dark);
 }
+
+/* ---------- 「想實際體驗？看看光農近期活動」：遊戲結局與首頁連到活動報名系統 ---------- */
+.lf-events-cta {
+  display: block;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--suite-primary);
+  color: #fffdf8;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.lf-events-cta:hover,
+.lf-events-cta:focus-visible {
+  background: var(--suite-primary-dark);
+}
+
+html.host .lf-events-cta {
+  font-size: 1.2em;
+}

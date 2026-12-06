@@ -141,6 +141,20 @@
     document.body.appendChild(nav);
   }
 
+  // ---------- Cloudflare Web Analytics（不用 Cookie 的總流量統計） ----------
+  // 只算各頁瀏覽量和從哪個網站連過來（多少人從遊戲點到活動報名，要看報名系統那邊的「來源」），
+  // 不記錄個別玩家，也不讀遊戲進度或回饋內容。TOKEN 是公開的網站代碼，不是密鑰；留空就不載入。
+  const CF_ANALYTICS_TOKEN = "";
+
+  function loadAnalytics() {
+    if (!CF_ANALYTICS_TOKEN || location.hostname !== "game.lumifarm.org") return;
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.dataset.cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN, spa: false });
+    document.head.appendChild(s);
+  }
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeGlossary();
   });
@@ -148,4 +162,5 @@
   buildBar();
   buildFooter();
   if (hostMode && level === "basic") bindBasicHostKeys();
+  loadAnalytics();
 })();

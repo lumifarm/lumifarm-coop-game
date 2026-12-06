@@ -1,0 +1,10 @@
+# Cloudflare Pages 回應標頭設定（搬到 Cloudflare Pages 後生效；GitHub Pages 會忽略這個檔）
+# 注意：同一個標頭若被兩條規則都套用，Cloudflare 會用逗號合併數值，變成無效值。
+# 只允許自己和光農官網嵌入遊戲（防止別的網站把遊戲包起來冒用）。
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self' https://www.lumifarm.org
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

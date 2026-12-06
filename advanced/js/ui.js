@@ -581,6 +581,7 @@
           <button class="btn" data-action="start-prologue">從序章重新開始</button>
           <button class="btn" data-action="go-home">回首頁</button>
         </div>
+        <a class="lf-events-cta" href="https://checkin.lumifarm.org/#/events" target="_blank" rel="noopener">🌱 想實際體驗？看看光農近期活動 →</a>
       </section>`;
   }
 
