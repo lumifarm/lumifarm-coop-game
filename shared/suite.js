@@ -144,10 +144,13 @@
   // ---------- Cloudflare Web Analytics（不用 Cookie 的總流量統計） ----------
   // 只算各頁瀏覽量和從哪個網站連過來（多少人從遊戲點到活動報名，要看報名系統那邊的「來源」），
   // 不記錄個別玩家，也不讀遊戲進度或回饋內容。TOKEN 是公開的網站代碼，不是密鑰；留空就不載入。
-  const CF_ANALYTICS_TOKEN = "";
+  // 和官網、報名系統共用 Cloudflare 後台的 lumifarm.org 統計。搬到 Cloudflare Pages 後，
+  // Cloudflare 會自動在頁尾加入同一支統計程式，所以等頁面讀完、確定沒有才自己加，避免算兩次。
+  const CF_ANALYTICS_TOKEN = "45f609750cf54e33b8e2a731fe363ca1";
 
   function loadAnalytics() {
     if (!CF_ANALYTICS_TOKEN || location.hostname !== "game.lumifarm.org") return;
+    if (document.querySelector('script[src*="cloudflareinsights.com"]')) return;
     const s = document.createElement("script");
     s.defer = true;
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
@@ -162,5 +165,6 @@
   buildBar();
   buildFooter();
   if (hostMode && level === "basic") bindBasicHostKeys();
-  loadAnalytics();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadAnalytics);
+  else loadAnalytics();
 })();
