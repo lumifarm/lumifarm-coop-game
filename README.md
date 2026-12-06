@@ -16,6 +16,13 @@
 - `glossary.js`：合作社小百科。初階依遊戲進度解鎖；進階從上方的「📖 小百科」看全部條目。
 - `feedback.js`：意見回饋。經光農的寄信中繼站（Cloudflare Worker，程式在 `lumifarm/lumifarm-event-checkin` 的 `worker/mailer.js`，類型 `game-feedback`）寄到 info@lumifarm.org，要先通過 Cloudflare Turnstile 防機器人驗證。網頁裡沒有任何寄信金鑰。
 
+## 分享資訊與圖示
+
+- 三頁的 `<head>` 都有分享用的標題、說明、預覽圖（Open Graph），分享到 LINE、Facebook 會顯示預覽卡片。預覽圖在 `shared/og/`（1200×630）。
+- 網站圖示：`shared/icon.svg`（瀏覽器分頁）、根目錄的 `favicon.ico` 與 `apple-touch-icon.png`（iPhone 加到主畫面）、`shared/icon-192.png`／`icon-512.png`（Android）、`shared/site.webmanifest`。
+- 首頁有 schema.org 的 VideoGame 結構化資料；`robots.txt` 與官網政策相同（放行搜尋與 AI 即時引用，不放行訓練爬蟲），`sitemap.xml` 列出三頁。
+- 改了遊戲內容（結局數、路線數）時，預覽圖上的文字也要重做。
+
 ## 資料與隱私
 
 不用登入。意見回饋的暱稱與 Email 是選填，送出後直接寄到光農信箱，不存進資料庫。遊戲進度與結局收集只存在玩家瀏覽器的 localStorage：

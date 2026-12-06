@@ -1,0 +1,15 @@
+{
+  "name": "食農新日常｜光農合作社群",
+  "short_name": "食農新日常",
+  "description": "用遊戲認識合作社：初階「從產地到餐桌」、進階「轉型之路」。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f1e8",
+  "theme_color": "#2c5a38",
+  "icons": [
+    { "src": "/shared/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/shared/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/shared/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
